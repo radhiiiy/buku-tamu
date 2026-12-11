@@ -75,7 +75,7 @@
                     @if ($visit->duration_minutes !== null) {{ $visit->duration_minutes }} menit
                     @elseif ($visit->status === 'berkunjung') Berjalan {{ (int) $visit->arrived_at->diffInMinutes(now(), true) }} menit
                     @else Belum dimulai @endif</b></div>
-                <div class="sum-row"><span>Dicatat melalui</span><b>{{ $visit->source === 'qr' ? 'Formulir QR Code' : 'Input manual resepsionis' }}</b></div>
+                <div class="sum-row"><span>Dicatat melalui</span><b>{{ ['qr' => 'Formulir QR Code', 'booking' => 'Booking kunjungan'][$visit->source] ?? 'Input manual resepsionis' }}</b></div>
             </div>
             @if ($visit->status === 'menunggu') <p class="muted small" style="margin-top:14px">Check-out tersedia setelah tamu dikonfirmasi.</p> @endif
         </div>

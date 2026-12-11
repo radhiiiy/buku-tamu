@@ -25,9 +25,9 @@ beforeEach(function () {
 });
 
 it('menampilkan halaman buku tamu dalam dua bahasa', function () {
-    $this->get('/')->assertOk()->assertSee('Kunjungan baik bermula dari sapa.');
+    $this->get('/')->assertOk()->assertSee('Tiga langkah, langsung beres.')->assertSee('Booking Kunjungan');
     $this->get('/bahasa/en');
-    $this->get('/')->assertSee('Good visits start with a hello.');
+    $this->get('/')->assertSee('Three steps, all done.')->assertSee('Book a visit');
 });
 
 it('tamu mendaftar, status menunggu, dan penanggung jawab diberi tahu', function () {

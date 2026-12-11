@@ -28,6 +28,10 @@ class NotificationController extends Controller
         abort_unless($notification->user_id === $request->user()->id, 403);
         $notification->update(['read_at' => $notification->read_at ?? now()]);
 
+        if ($notification->booking_id) {
+            return redirect()->route('bookings.show', $notification->booking_id);
+        }
+
         return $notification->visit_id ? redirect()->route('visits.show', $notification->visit_id) : redirect()->route('notifications.index');
     }
 
@@ -54,9 +58,12 @@ class NotificationController extends Controller
     {
         $user = $request->user();
 
+        $latest = $user->notificationsFeed()->whereIn('type', ['visit_new', 'booking_new'])->latest('id')->first(['id', 'type']);
+
         return response()->json([
             'unread' => $user->unreadCount(),
-            'latest_id' => (int) $user->notificationsFeed()->where('type', 'visit_new')->max('id'),
+            'latest_id' => (int) ($latest?->id ?? 0),
+            'latest_type' => $latest?->type,
             'sound' => $user->pref('notify_sound'),
         ]);
     }

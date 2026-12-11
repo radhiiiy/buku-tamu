@@ -19,6 +19,7 @@ class Setting extends Model
     public const DEFAULTS = [
         'office_name' => 'PT Tri Sakti Lautan Mas',
         'office_location' => 'Kantor pusat · Ketapang',
+        'office_tagline' => 'a ro - ro ferry company',
         'office_address' => '',
         'reception_email' => 'resepsionis@example.com',
         'timezone' => 'Asia/Jakarta',
@@ -64,6 +65,7 @@ class Setting extends Model
         return [
             'name' => static::get('office_name'),
             'location' => static::get('office_location'),
+            'tagline' => static::get('office_tagline'),
             'address' => static::get('office_address'),
             'email' => static::get('reception_email'),
         ];

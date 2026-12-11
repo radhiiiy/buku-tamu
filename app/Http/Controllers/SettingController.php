@@ -111,8 +111,8 @@ class SettingController extends Controller
     public function destroyHost(Request $request, Host $host): RedirectResponse
     {
         abort_unless($request->user()->isAdmin(), 403);
-        if ($host->visits()->exists()) {
-            return redirect()->route('settings.show', 'penerima')->with('error', "{$host->name} sudah punya riwayat kunjungan, jadi tidak bisa dihapus. Nonaktifkan saja.");
+        if ($host->visits()->exists() || $host->bookings()->exists()) {
+            return redirect()->route('settings.show', 'penerima')->with('error', "{$host->name} sudah punya riwayat kunjungan/booking, jadi tidak bisa dihapus. Nonaktifkan saja.");
         }
         $host->delete();
 

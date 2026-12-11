@@ -151,7 +151,7 @@ class VisitService
         ]));
     }
 
-    private function waMessage(Visit $visit, string $headline): string
+    public function waMessage(Visit $visit, string $headline): string
     {
         return implode("\n", array_filter([
             "*{$headline}*",
@@ -197,7 +197,7 @@ class VisitService
      *
      * @return array<int, string>
      */
-    private function notifyStaff(Visit $visit, string $type, string $title, string $body, ?string $meta): array
+    public function notifyStaff(Visit $visit, string $type, string $title, string $body, ?string $meta): array
     {
         $now = now();
         $rows = [];

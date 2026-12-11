@@ -85,7 +85,7 @@
       const d = await r.json();
       $('#bell')?.classList.toggle('has', d.unread > 0);
       if (lastId !== null && d.latest_id > lastId) {
-        showToast('Tamu baru menunggu konfirmasi. <a href="' + $('#bell').href + '">Lihat</a>');
+        showToast((d.latest_type === 'booking_new' ? 'Booking baru menunggu konfirmasi.' : 'Tamu baru menunggu konfirmasi.') + ' <a href="' + $('#bell').href + '">Lihat</a>');
         if (d.sound) beep();
       }
       lastId = d.latest_id;

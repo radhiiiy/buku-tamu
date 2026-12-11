@@ -6,7 +6,7 @@
 <div class="page-head">
     <div>
         <h1>Nice to meet you {{ auth()->user()->name }}.</h1>
-        <p>Pantau kedatangan dan sambut setiap tamu dengan lebih baik.</p>
+        <p>Pantau kunjungan hari ini dan kelola booking mendatang dalam satu tempat.</p>
     </div>
     <div class="actions">
         <a class="btn" href="{{ route('reports.index') }}"><x-icon name="download" :size="16" /> Ekspor laporan</a>
@@ -71,6 +71,8 @@
         <a class="small b" href="{{ route('visits.index', ['status' => 'menunggu', 'date' => '']) }}">Lihat semua tamu menunggu →</a>
     </div>
 </div>
+
+@include('partials.booking-card', ['stats' => $bookingStats, 'rows' => $upcomingBookings, 'manage' => true])
 
 <div class="card card-flush">
     <div class="toolbar" style="justify-content:space-between">

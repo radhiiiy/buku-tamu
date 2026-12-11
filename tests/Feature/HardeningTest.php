@@ -37,7 +37,7 @@ it('seeder hanya mengisi akun kantor, penerima notifikasi, dan pengaturan (tanpa
     expect(Visit::count())->toBe(0)
         ->and(AppNotification::count())->toBe(0)
         ->and(User::pluck('email')->all())->toEqualCanonicalizing(['levi@ruangkarya.co.id', 'resepsionis@ruangkarya.co.id'])
-        ->and(Host::count())->toBe(5)
+        ->and(Host::count())->toBe(9)
         ->and(Host::whereNull('email')->count())->toBe(0)
         ->and(Setting::get('office_name'))->not->toBeEmpty();
 });
@@ -53,7 +53,7 @@ it('seeder aman dijalankan ulang dan tidak menimpa perubahan', function () {
     expect(Hash::check('rahasia-baru', $u->fresh()->password))->toBeTrue()
         ->and(Setting::get('office_name'))->toBe('Kantor Baru')
         ->and(User::count())->toBe(3) // admin test + 2 akun kantor
-        ->and(Host::count())->toBe(5); // 'Sari Putri' sudah ada, tidak diduplikasi
+        ->and(Host::count())->toBe(10); // 9 dari HostSeeder + 'Sari Putri' milik tes; tidak ada duplikasi
 });
 
 it('tabel sesi tersedia setelah migrasi', function () {

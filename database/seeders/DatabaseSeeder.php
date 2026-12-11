@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Resepsionis', 'password' => 'password', 'role' => 'resepsionis',
         ]);
 
-        // Penerima notifikasi: nama, tim, dan email.
-        
+        // Penerima notifikasi (penanggung jawab): nama, jabatan, email, dan nomor WhatsApp.
+        $this->call(HostSeeder::class);
     }
 }

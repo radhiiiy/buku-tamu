@@ -19,6 +19,11 @@ class Host extends Model
         return $this->hasMany(Visit::class);
     }
 
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class);
+    }
+
     public function getLabelAttribute(): string
     {
         return $this->team ? "{$this->name} · {$this->team}" : $this->name;

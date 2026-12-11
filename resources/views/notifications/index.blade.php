@@ -18,14 +18,14 @@
             @php $d = \Illuminate\Support\Carbon::parse($day); @endphp
             <div class="n-day">{{ $d->isToday() ? 'HARI INI' : ($d->isYesterday() ? 'KEMARIN' : mb_strtoupper($d->translatedFormat('l'))) }} · {{ mb_strtoupper($d->translatedFormat('d F Y')) }}</div>
             @foreach ($items as $n)
-                @php $cls = $n->type === 'visit_new' ? 'n-alert' : ($n->type === 'visit_rejected' ? 'n-bad' : 'n-ok'); @endphp
+                @php $cls = $n->isAlert() ? 'n-alert' : (in_array($n->type, ['visit_rejected', 'booking_rejected', 'booking_cancelled'], true) ? 'n-bad' : 'n-ok'); @endphp
                 <div class="n-item {{ $n->read_at ? '' : 'unread' }}">
-                    <span class="n-ic {{ $cls }}">@if ($n->type === 'visit_new')!@elseif ($n->type === 'visit_rejected')×@else<x-icon name="check" :size="15" />@endif</span>
+                    <span class="n-ic {{ $cls }}">@if ($n->isAlert())!@elseif ($cls === 'n-bad')×@else<x-icon name="check" :size="15" />@endif</span>
                     <div>
                         <b>{{ $n->title }}</b>
                         <p>{{ $n->body }}</p>
                         @if ($n->meta)<p class="xs">{{ $n->meta }}</p>@endif
-                        <a href="{{ route('notifications.open', $n) }}">{{ $n->type === 'visit_new' ? 'Lihat kunjungan' : 'Lihat detail' }} →</a>
+                        <a href="{{ route('notifications.open', $n) }}">{{ $n->isAlert() ? ($n->booking_id ? 'Lihat booking' : 'Lihat kunjungan') : 'Lihat detail' }} →</a>
                     </div>
                     <span class="tm">{{ $n->created_at->format('H.i') }}</span>
                 </div>

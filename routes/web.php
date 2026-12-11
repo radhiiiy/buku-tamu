@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PublicBookingController;
 use App\Http\Controllers\PublicVisitController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingController;
@@ -16,6 +18,15 @@ Route::name('public.')->controller(PublicVisitController::class)->group(function
     Route::get('/kunjungan', 'form')->name('form');
     Route::post('/kunjungan', 'store')->middleware('throttle:10,1')->name('store');
     Route::get('/kunjungan/berhasil/{visit}', 'done')->middleware('signed')->name('done');
+});
+
+// ── Booking kunjungan (publik, mobile) ────────────────────────────────────
+Route::name('public.booking')->controller(PublicBookingController::class)->prefix('booking')->group(function () {
+    Route::get('/', 'schedule');
+    Route::get('/slot', 'slots')->middleware('throttle:60,1')->name('.slots');
+    Route::get('/data', 'details')->name('.details');
+    Route::post('/', 'store')->middleware('throttle:10,1')->name('.store');
+    Route::get('/berhasil/{booking}', 'done')->middleware('signed')->name('.done');
 });
 
 // ── Autentikasi resepsionis ───────────────────────────────────────────────
@@ -39,6 +50,15 @@ Route::middleware('auth')->prefix('admin')->group(function () {
         Route::post('/kunjungan/{visit}/tolak', 'reject')->whereNumber('visit')->name('visits.reject');
         Route::post('/kunjungan/{visit}/pengingat', 'remind')->whereNumber('visit')->name('visits.remind');
         Route::post('/kunjungan/{visit}/checkout', 'checkout')->whereNumber('visit')->name('visits.checkout');
+    });
+
+    Route::controller(BookingController::class)->prefix('booking')->group(function () {
+        Route::get('/', 'index')->name('bookings.index');
+        Route::get('/{booking}', 'show')->whereNumber('booking')->name('bookings.show');
+        Route::post('/{booking}/konfirmasi', 'confirm')->whereNumber('booking')->name('bookings.confirm');
+        Route::post('/{booking}/tolak', 'reject')->whereNumber('booking')->name('bookings.reject');
+        Route::post('/{booking}/batal', 'cancel')->whereNumber('booking')->name('bookings.cancel');
+        Route::post('/{booking}/checkin', 'checkIn')->whereNumber('booking')->name('bookings.checkin');
     });
 
     Route::controller(ReportController::class)->group(function () {

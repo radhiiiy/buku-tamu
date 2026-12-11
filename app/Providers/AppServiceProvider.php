@@ -23,6 +23,6 @@ class AppServiceProvider extends ServiceProvider
                 'unread' => Auth::user()?->unreadCount() ?? 0,
             ]);
         });
-        View::composer(['layouts.public', 'public.*'], fn ($view) => $view->with('office', Setting::office()));
+        View::composer(['layouts.public', 'public.*', 'booking.*'], fn ($view) => $view->with('office', Setting::office()));
     }
 }

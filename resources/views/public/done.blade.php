@@ -2,7 +2,7 @@
 @section('title', __('public.done_title'))
 @section('content')
 <div class="p-top">
-    <div class="p-brand sapa">sapa.</div>
+    <div class="p-brand sapa">Visitor.</div>
     <span class="muted small">{{ $office['name'] }}</span>
 </div>
 

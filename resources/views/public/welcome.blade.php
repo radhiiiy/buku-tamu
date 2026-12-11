@@ -8,16 +8,17 @@
     </select>
 </div>
 
-<section class="hero">
-    <div class="eyebrow">{{ mb_strtoupper(__('public.welcome_at')) }}</div>
-    <h2>{{ $office['name'] }}</h2>
-    <h1>{{ __('public.hero_title') }}</h1>
-    <p>{{ __('public.hero_sub') }}</p>
-    <span class="chip"><x-icon name="clock" :size="16" /> {{ __('public.takes') }}</span>
+<section class="banner">
+    <img src="{{ asset('images/mascot.png') }}" alt="{{ __('public.mascot_alt') }}" width="52" height="70">
+    <div>
+        <div class="eyebrow">{{ mb_strtoupper(__('public.welcome_at')) }}</div>
+        <h1>{{ $office['name'] }}</h1>
+        @if (filled($office['tagline'])) <p>{{ $office['tagline'] }}</p> @endif
+    </div>
 </section>
 
 <section class="p-steps">
-    <h3>{{ __('public.steps_title') }}</h3>
+    <h2>{{ __('public.steps_title') }}</h2>
     <ul>
         @foreach ([1, 2, 3] as $i)
             <li><span class="n">{{ $i }}</span><div><b>{{ __("public.step{$i}_t") }}</b><small>{{ __("public.step{$i}_d") }}</small></div></li>
@@ -25,7 +26,11 @@
     </ul>
 </section>
 
-<a class="btn btn-dark btn-lg" href="{{ route('public.form') }}">{{ __('public.start') }} <x-icon name="arrow-right" :size="20" /></a>
+<div class="cta-stack">
+    <a class="btn btn-dark cta" href="{{ route('public.form') }}"><x-icon name="pin" :size="22" /> {{ __('public.start') }}</a>
+    <div class="or"><span>{{ __('public.or') }}</span></div>
+    <a class="btn btn-dark cta" href="{{ route('public.booking') }}"><x-icon name="calendar" :size="22" /> {{ __('public.book') }}</a>
+</div>
 <div class="p-foot">
     <span style="color:#177a52"><x-icon name="shield" :size="14" /></span> {{ __('public.privacy') }}<br>
     <a href="mailto:{{ $office['email'] }}">{{ __('public.help') }}</a>

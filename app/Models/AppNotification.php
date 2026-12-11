@@ -19,8 +19,13 @@ class AppNotification extends Model
         return $this->belongsTo(Visit::class);
     }
 
+    public function booking(): BelongsTo
+    {
+        return $this->belongsTo(Booking::class);
+    }
+
     public function isAlert(): bool
     {
-        return $this->type === 'visit_new';
+        return in_array($this->type, ['visit_new', 'booking_new'], true);
     }
 }

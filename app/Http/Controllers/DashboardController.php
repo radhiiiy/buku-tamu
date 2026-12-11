@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Booking;
 use App\Models\Setting;
 use App\Models\Visit;
 use Illuminate\Http\Request;
@@ -63,6 +64,8 @@ class DashboardController extends Controller
             'q' => $q,
             'statusFilter' => $statusFilter,
             'overdue' => $overdue,
+            'bookingStats' => BookingController::stats(),
+            'upcomingBookings' => Booking::with('host')->upcoming()->orderBy('starts_at')->orderBy('id')->limit(3)->get(),
         ]);
     }
 }
