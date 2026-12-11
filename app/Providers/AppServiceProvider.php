@@ -17,12 +17,15 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('layouts.admin', function ($view) {
+            /** @var \App\Models\User|null $me */
+            $me = Auth::user();
+
             $view->with([
                 'office' => Setting::office(),
-                'me' => Auth::user(),
-                'unread' => Auth::user()?->unreadCount() ?? 0,
+                'me' => $me,
+                'unread' => $me?->unreadCount() ?? 0,
             ]);
         });
-        View::composer(['layouts.public', 'public.*', 'booking.*'], fn ($view) => $view->with('office', Setting::office()));
+        View::composer(['layouts.public', 'public.*', 'booking.*'], fn($view) => $view->with('office', Setting::office()));
     }
 }
