@@ -26,6 +26,7 @@ return [
     'phone_hint' => 'Untuk pemberitahuan terkait kunjungan Anda.',
     'company' => 'Instansi / perusahaan (opsional)',
     'purpose' => 'Tujuan kunjungan',
+    'purpose_ph' => 'Tulis tujuan kunjungan Anda',
     'host' => 'Ingin bertemu siapa?',
     'choose' => 'Pilih...',
     'consent' => 'Saya menyetujui penggunaan data untuk keperluan administrasi kunjungan.',
@@ -49,7 +50,8 @@ return [
     'err' => [
         'name' => 'Nama lengkap wajib diisi.',
         'phone' => 'Masukkan nomor WhatsApp yang valid (8–18 digit).',
-        'purpose' => 'Pilih tujuan kunjungan.',
+        'purpose' => 'Tujuan kunjungan wajib diisi.',
+        'purpose_max' => 'Tujuan kunjungan maksimal 255 karakter.',
         'host' => 'Pilih orang yang ingin Anda temui.',
         'email' => 'Format email tidak valid.',
         'consent' => 'Persetujuan penggunaan data diperlukan.',

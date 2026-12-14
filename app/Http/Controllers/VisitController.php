@@ -56,7 +56,6 @@ class VisitController extends Controller
     {
         return view('visits.create', [
             'hosts' => Host::where('is_active', true)->orderBy('name')->get(),
-            'purposes' => config('visitor.purposes'),
         ]);
     }
 

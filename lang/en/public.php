@@ -26,6 +26,7 @@ return [
     'phone_hint' => 'For notifications about your visit.',
     'company' => 'Organization / company (optional)',
     'purpose' => 'Purpose of visit',
+    'purpose_ph' => 'Enter the purpose of your visit',
     'host' => 'Who are you meeting?',
     'choose' => 'Select...',
     'consent' => 'I agree to the use of my data for visit administration.',
@@ -49,7 +50,8 @@ return [
     'err' => [
         'name' => 'Full name is required.',
         'phone' => 'Enter a valid WhatsApp number (8–18 digits).',
-        'purpose' => 'Select the purpose of your visit.',
+        'purpose' => 'Purpose of visit is required.',
+        'purpose_max' => 'Purpose of visit must be at most 255 characters.',
         'host' => 'Select who you want to meet.',
         'email' => 'Invalid email format.',
         'consent' => 'You must agree to the data usage.',

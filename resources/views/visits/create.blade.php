@@ -27,10 +27,7 @@
         <h2 style="margin-bottom:18px">Detail kunjungan</h2>
         <div class="form-grid">
             <div class="field"><label for="purpose">Tujuan kunjungan *</label>
-                <select id="purpose" name="purpose" class="input @error('purpose') err @enderror" required>
-                    <option value="">Pilih tujuan kunjungan</option>
-                    @foreach ($purposes as $p)<option value="{{ $p }}" @selected(old('purpose') === $p)>{{ $p }}</option>@endforeach
-                </select>@error('purpose')<div class="error-text">{{ $message }}</div>@enderror</div>
+                <input id="purpose" name="purpose" type="text" class="input @error('purpose') err @enderror" value="{{ old('purpose') }}" maxlength="255" placeholder="Tulis tujuan kunjungan" required>@error('purpose')<div class="error-text">{{ $message }}</div>@enderror</div>
             <div class="field"><label for="host_id">Bertemu dengan *</label>
                 <select id="host_id" name="host_id" class="input @error('host_id') err @enderror" required>
                     <option value="">Pilih penanggung jawab</option>

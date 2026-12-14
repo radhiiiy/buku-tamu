@@ -29,7 +29,6 @@ class PublicVisitController extends Controller
     {
         return view('public.form', [
             'hosts' => Host::where('is_active', true)->orderBy('name')->get(),
-            'purposes' => config('visitor.purposes'),
         ]);
     }
 

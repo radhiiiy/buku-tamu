@@ -31,10 +31,7 @@
     <div class="sec" style="margin-top:22px">{{ __('public.sec2') }}</div>
     <div class="field">
         <label for="purpose">{{ __('public.purpose') }} *</label>
-        <select id="purpose" name="purpose" class="input @error('purpose') err @enderror" required data-req>
-            <option value="">{{ __('public.choose') }}</option>
-            @foreach ($purposes as $p) <option value="{{ $p }}" @selected(old('purpose') === $p)>{{ $p }}</option> @endforeach
-        </select>
+        <input id="purpose" name="purpose" type="text" class="input @error('purpose') err @enderror" value="{{ old('purpose') }}" maxlength="255" placeholder="{{ __('public.purpose_ph') }}" required data-req>
         @error('purpose') <div class="error-text">{{ $message }}</div> @enderror
     </div>
     <div class="field">

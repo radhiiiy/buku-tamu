@@ -58,7 +58,6 @@ class PublicBookingController extends Controller
             'end' => $this->bookings->endsAt($start),
             'hosts' => Host::where('is_active', true)->orderBy('name')->get(),
             'busy' => $this->bookings->busyHostIds($start),
-            'purposes' => config('visitor.purposes'),
         ]);
     }
 
