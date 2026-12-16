@@ -3,6 +3,21 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const csrf = $('meta[name=csrf-token]')?.content;
 
+  // Menu samping (drawer di layar kecil)
+  const navBtn = $('#nav-toggle'), scrim = $('#scrim'), side = $('#sidebar');
+  const small = window.matchMedia('(max-width: 768px)');
+  const setNav = open => {
+    document.body.classList.toggle('nav-open', open);
+    navBtn?.setAttribute('aria-expanded', String(open));
+    navBtn?.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    if (open) side?.querySelector('a')?.focus(); else if (small.matches) navBtn?.focus({ preventScroll: true });
+  };
+  navBtn?.addEventListener('click', () => setNav(!document.body.classList.contains('nav-open')));
+  scrim?.addEventListener('click', () => setNav(false));
+  side?.addEventListener('click', e => { if (e.target.closest('a')) document.body.classList.remove('nav-open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) setNav(false); });
+  small.addEventListener('change', e => { if (!e.matches) document.body.classList.remove('nav-open'); });
+
   // Dropdown profil
   const pbtn = $('#profile-btn'), pmenu = $('#profile-menu');
   pbtn?.addEventListener('click', e => { e.stopPropagation(); pmenu.classList.toggle('open'); });

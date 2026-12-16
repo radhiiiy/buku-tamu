@@ -1,5 +1,6 @@
 @extends('layouts.public')
 @section('title', __('public.booking.done_title'))
+@section('no-chat', '1')
 @section('content')
 @include('booking._header', ['step' => 3, 'back' => route('public.welcome')])
 <div class="success-ring" style="margin-top:6px"><i><x-icon name="check" :size="30" /></i></div>

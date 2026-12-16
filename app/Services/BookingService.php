@@ -16,7 +16,7 @@ use Throwable;
 
 class BookingService
 {
-    public function __construct(private WhatsAppService $whatsapp, private VisitService $visits) {}
+    public function __construct(private WhatsAppService $whatsapp, private VisitService $visits, private WhatsAppComposer $composer) {}
 
     // ── Aturan jadwal ─────────────────────────────────────────────────────
 
@@ -161,7 +161,7 @@ class BookingService
         return DB::transaction(function () use ($booking, $by) {
             $this->transition($booking, ['menunggu'], ['status' => 'terkonfirmasi', 'confirmed_at' => now(), 'confirmed_by' => $by->id], 'Hanya booking berstatus Menunggu yang dapat dikonfirmasi.');
             $this->notifyStaff($booking, 'booking_confirmed', 'Booking dikonfirmasi', "Booking {$booking->guest_name} ({$booking->code}) dikonfirmasi.", "Oleh {$by->name} · ".$booking->starts_at->translatedFormat('d M Y').' · '.$booking->time_range);
-            $this->tellGuest($booking, "Booking kunjungan Anda ({$booking->code}) *dikonfirmasi* untuk {$booking->starts_at->translatedFormat('l, d F Y')}, {$booking->time_range}. Mohon datang 10 menit lebih awal dan tunjukkan kode booking kepada resepsionis.");
+            $this->tellGuest($booking, "Booking kunjungan Anda ({$booking->code}) *dikonfirmasi* untuk {$booking->starts_at->translatedFormat('l, d F Y')}, {$booking->time_range}. Mohon datang 10 menit lebih awal dan tunjukkan kode booking kepada resepsionis.", 'confirmed');
 
             return $booking;
         });
@@ -172,7 +172,7 @@ class BookingService
         return DB::transaction(function () use ($booking, $by) {
             $this->transition($booking, ['menunggu'], ['status' => 'ditolak', 'confirmed_by' => $by->id], 'Hanya booking berstatus Menunggu yang dapat ditolak.');
             $this->notifyStaff($booking, 'booking_rejected', 'Booking ditolak', "Booking {$booking->guest_name} ({$booking->code}) ditolak.", "Oleh {$by->name}");
-            $this->tellGuest($booking, "Mohon maaf, booking kunjungan Anda ({$booking->code}) tidak dapat kami setujui. Silakan hubungi resepsionis atau pilih jadwal lain.");
+            $this->tellGuest($booking, "Mohon maaf, booking kunjungan Anda ({$booking->code}) tidak dapat kami setujui. Silakan hubungi resepsionis atau pilih jadwal lain.", 'rejected');
 
             return $booking;
         });
@@ -183,7 +183,7 @@ class BookingService
         return DB::transaction(function () use ($booking, $by) {
             $this->transition($booking, Booking::ACTIVE, ['status' => 'dibatalkan'], 'Hanya booking yang masih aktif yang dapat dibatalkan.');
             $this->notifyStaff($booking, 'booking_cancelled', 'Booking dibatalkan', "Booking {$booking->guest_name} ({$booking->code}) dibatalkan.", "Oleh {$by->name}");
-            $this->tellGuest($booking, "Booking kunjungan Anda ({$booking->code}) telah dibatalkan. Silakan hubungi resepsionis bila ini tidak sesuai.");
+            $this->tellGuest($booking, "Booking kunjungan Anda ({$booking->code}) telah dibatalkan. Silakan hubungi resepsionis bila ini tidak sesuai.", 'cancelled');
 
             return $booking;
         });
@@ -264,9 +264,53 @@ class BookingService
         return $emails;
     }
 
-    private function tellGuest(Booking $booking, string $text): void
+    /**
+     * Kirim pesan ke tamu setelah respons terkirim. Bila AI aktif, teks dipersonalisasi
+     * (dengan cadangan ke teks asli); AI hanya dipanggil bila pesan benar-benar dikirim
+     * lewat WhatsApp, agar jatah gratis tidak terbuang.
+     *
+     * @param  'confirmed'|'rejected'|'cancelled'  $kind
+     */
+    private function tellGuest(Booking $booking, string $text, string $kind): void
     {
-        $this->afterResponse(fn () => $this->whatsapp->send($booking->guest_phone, $text."\n\n_".config('app.name').'_'));
+        $this->afterResponse(function () use ($booking, $text, $kind) {
+            $personalize = $this->composer->enabled()
+                && ($this->whatsapp->enabled() || config('ai.features.whatsapp_log_preview'));
+
+            if ($personalize) {
+                $alternatives = $kind === 'rejected' ? $this->alternativeSlots($booking) : [];
+                $text = $this->composer->guestBooking($kind, $booking, $text, $alternatives);
+            }
+
+            $this->whatsapp->send($booking->guest_phone, $text."\n\n_".config('app.name').'_');
+        });
+    }
+
+    /**
+     * Jadwal kosong terdekat untuk penanggung jawab yang sama (satu jam pertama per hari).
+     *
+     * @return array<int, string>
+     */
+    public function alternativeSlots(Booking $booking, int $limit = 3): array
+    {
+        $found = [];
+        $day = $this->minDate();
+        $last = $day->copy()->addDays(14);
+
+        while ($day->lte($last) && count($found) < $limit) {
+            if ($this->isBookableDate($day)) {
+                foreach ($this->slots() as $time) {
+                    $start = $day->copy()->setTimeFromTimeString($time);
+                    if ($start->isFuture() && ! in_array($booking->host_id, $this->busyHostIds($start), true)) {
+                        $found[] = $start->translatedFormat('l, d F Y').', '.$start->format('H.i').' WIB';
+                        break;
+                    }
+                }
+            }
+            $day = $day->copy()->addDay();
+        }
+
+        return $found;
     }
 
     private function hostMessage(Booking $booking, string $headline): string

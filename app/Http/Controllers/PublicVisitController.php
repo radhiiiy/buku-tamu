@@ -9,6 +9,7 @@ use App\Services\VisitService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class PublicVisitController extends Controller
@@ -25,10 +26,19 @@ class PublicVisitController extends Controller
         return back();
     }
 
-    public function form(): View
+    public function form(Request $request): View
     {
+        $hosts = Host::where('is_active', true)->orderBy('name')->get();
+
+        // Isian awal dari chatbot (?purpose=&host_id=). Hanya saran: tamu tetap bisa mengubahnya.
+        $hostId = $this->queryString($request, 'host_id');
+
         return view('public.form', [
-            'hosts' => Host::where('is_active', true)->orderBy('name')->get(),
+            'hosts' => $hosts,
+            'prefill' => [
+                'purpose' => Str::limit(trim(strip_tags($this->queryString($request, 'purpose'))), 255, ''),
+                'host_id' => $hosts->contains('id', (int) $hostId) && ctype_digit($hostId) ? (int) $hostId : null,
+            ],
         ]);
     }
 

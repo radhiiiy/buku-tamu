@@ -21,18 +21,20 @@
             'visits' => ['Data kunjungan', 'users', route('visits.index')],
             'bookings' => ['Booking kunjungan', 'calendar', route('bookings.index')],
             'reports' => ['Laporan', 'file', route('reports.index')],
+            'assistant' => ['Tanya data', 'search', route('assistant')],
             'settings' => ['Pengaturan', 'settings', route('settings.show', 'profil')],
         ];
     @endphp
     <div class="app">
-        <aside class="sidebar">
+        <div class="scrim" id="scrim" aria-hidden="true"></div>
+        <aside class="sidebar" id="sidebar" aria-label="Menu utama">
             <div class="brand">Dasbord</div>
             <div class="ws-label">WORKSPACE RESEPSIONIS</div>
             <div class="ws"><b>{{ $office['name'] }}</b><span>{{ $office['location'] }}</span></div>
             <div class="menu-label">MENU UTAMA</div>
             <nav class="nav">
                 @foreach ($menu as $key => [$label, $icon, $href])
-                    <a href="{{ $href }}" class="{{ $nav === $key ? 'on' : '' }}"><x-icon :name="$icon" />
+                    <a href="{{ $href }}" title="{{ $label }}" class="{{ $nav === $key ? 'on' : '' }}" @if ($nav === $key) aria-current="page" @endif><x-icon :name="$icon" />
                         <span>{{ $label }}</span></a>
                 @endforeach
             </nav>
@@ -50,7 +52,8 @@
 
         <div class="main">
             <header class="topbar">
-                <div class="crumb">Workspace / <b>@yield('crumb', 'Dashboard')</b></div>
+                <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false"><x-icon name="menu" :size="22" /></button>
+                <div class="crumb"><span class="crumb-ws">Workspace /</span> <b>@yield('crumb', 'Dashboard')</b></div>
                 <div class="top-right">
                     <span class="live">Sistem aktif</span>
                     <a id="bell" href="{{ route('notifications.index') }}"

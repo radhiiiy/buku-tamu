@@ -24,6 +24,12 @@ $paths = [
     'user' => '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/>',
     'printer' => '<path d="M7 9V3h10v6M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/>',
     'pin' => '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/>',
+    'menu' => '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    'bot' => '<rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 8V5.2M9.2 13.2h.01M14.8 13.2h.01M9.5 16.2c1.5.9 3.5.9 5 0"/><circle cx="12" cy="4.2" r="1.1"/>',
+    'send' => '<path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/>',
+    'chat' => '<path d="M20.5 12a8 8 0 0 1-11.6 7.1L4 20.5l1.3-4.3A8 8 0 1 1 20.5 12z"/>',
+    'refresh' => '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/>',
+    'arrow-down' => '<path d="M12 5v14M6 13l6 6 6-6"/>',
     'exclaim' => '<path d="M12 7v6M12 17h.01"/>',
 ];
 @endphp

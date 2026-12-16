@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\AiSuggestionController;
+use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PublicBookingController;
@@ -28,6 +31,10 @@ Route::name('public.booking')->controller(PublicBookingController::class)->prefi
     Route::post('/', 'store')->middleware('throttle:10,1')->name('.store');
     Route::get('/berhasil/{booking}', 'done')->middleware('signed')->name('.done');
 });
+
+// ── Saran AI untuk formulir publik (dibatasi per IP) ───────────────────────
+Route::post('/ai/saran', [AiSuggestionController::class, 'suggest'])->middleware('throttle:8,1')->name('public.ai.suggest');
+Route::post('/ai/chat', [ChatbotController::class, 'message'])->middleware('throttle:15,1')->name('public.ai.chat');
 
 // ── Autentikasi resepsionis ───────────────────────────────────────────────
 Route::get('/masuk', [AuthController::class, 'create'])->middleware('guest')->name('login');
@@ -71,6 +78,8 @@ Route::middleware('auth')->prefix('admin')->group(function () {
         Route::post('/laporan/sheets', 'sheetsStore')->name('reports.sheets.store');
     });
 
+    Route::get('/asisten', [AssistantController::class, 'index'])->middleware('throttle:20,1')->name('assistant');
+
     Route::get('/notifikasi', [NotificationController::class, 'index'])->name('notifications.index');
     Route::get('/notifikasi/poll', [NotificationController::class, 'poll'])->name('notifications.poll');
     Route::post('/notifikasi/baca-semua', [NotificationController::class, 'readAll'])->name('notifications.read-all');
@@ -81,6 +90,7 @@ Route::middleware('auth')->prefix('admin')->group(function () {
         Route::get('/{section?}', 'show')->whereIn('section', ['profil', 'tim', 'penerima', 'notifikasi', 'integrasi', 'privasi'])->name('settings.show');
         Route::put('/profil', 'updateOffice')->name('settings.office');
         Route::put('/privasi', 'updatePrivacy')->name('settings.privacy');
+        Route::put('/ai', 'updateAi')->name('settings.ai');
         Route::post('/tim', 'storeMember')->name('settings.members.store');
         Route::post('/tim/{user}/izin', 'togglePhonePermission')->whereNumber('user')->name('settings.members.permission');
         Route::post('/penerima', 'storeHost')->name('settings.hosts.store');

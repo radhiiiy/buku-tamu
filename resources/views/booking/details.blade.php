@@ -26,6 +26,7 @@
         <label for="guest_company">{{ __('public.company') }}</label>
         <input id="guest_company" name="guest_company" class="input" value="{{ old('guest_company') }}" maxlength="150" autocomplete="organization">
     </div>
+    @include('partials.ai-suggest', ['date' => $start->format('Y-m-d'), 'time' => $start->format('H:i')])
     <div class="field">
         <label for="purpose">{{ __('public.purpose') }} *</label>
         <input id="purpose" name="purpose" type="text" class="input @error('purpose') err @enderror" value="{{ old('purpose') }}" maxlength="255" placeholder="{{ __('public.purpose_ph') }}" required data-req>
@@ -53,4 +54,4 @@
     <p class="center muted xs" style="margin-top:14px">{{ __('public.form_foot') }}</p>
 </form>
 @endsection
-@push('scripts') <script src="{{ asset('js/booking.js') }}" defer></script> @endpush
+@push('scripts') <script src="{{ asset('js/booking.js') }}" defer></script><script src="{{ asset('js/ai-suggest.js') }}" defer></script> @endpush

@@ -116,6 +116,16 @@
             @else <a class="btn btn-sm btn-primary" href="{{ route('google.connect') }}" @unless($googleConfigured) style="opacity:.5;pointer-events:none" @endunless>Hubungkan</a> @endif
         </div>
 
+        <div class="callout" style="margin-top:14px">
+            <b>Asisten AI</b>
+            <p>{{ $aiEnabled ? 'Aktif: '.$aiDriver.' · model '.$aiModel.'.' : 'Belum aktif. Isi AI_DRIVER dan kunci API di file .env server. Tanpa AI, saran dan tanya data tetap jalan dengan aturan sederhana.' }}</p>
+            <form method="POST" action="{{ route('settings.ai') }}" style="margin-top:12px">@csrf @method('PUT')
+                <div class="setting-row"><div><b>Personalisasi pesan WhatsApp ke tamu</b><small>AI menulis ulang pesan konfirmasi, penolakan, dan pembatalan booking agar lebih ramah. Kode booking dan jam selalu dicek ulang; bila berubah, pesan standar yang dikirim.</small></div>
+                    <label class="toggle"><input type="checkbox" name="ai_whatsapp" value="1" @checked($ai_whatsapp) @disabled(! $me->isAdmin() || ! $aiEnabled)><span></span></label></div>
+                @if ($me->isAdmin() && $aiEnabled)<div class="form-actions"><button class="btn btn-primary btn-sm" type="submit">Simpan</button></div>@endif
+            </form>
+        </div>
+
     @else
         <form method="POST" action="{{ route('settings.privacy') }}">@csrf @method('PUT')
             <h2>Privasi data</h2><p class="sub" style="margin-bottom:22px">Kontrol data pribadi tamu pada ekspor.</p>

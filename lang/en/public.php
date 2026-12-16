@@ -89,4 +89,16 @@ return [
             'host' => 'Select who you want to meet.',
         ],
     ],
+
+    // Smart suggestion (AI) on the form
+    'ai' => [
+        'title' => 'Not sure what to fill in? Briefly describe your visit',
+        'sub' => 'We will write the purpose and pick the right person. You can still change it.',
+        'placeholder' => 'Example: dropping off a contract for the finance team',
+        'button' => 'Fill for me',
+        'done' => 'Filled in. Please double-check.',
+        'no_host' => 'We could not find a matching person, please choose one yourself.',
+        'err_empty' => 'Please describe your visit first (at least 4 letters).',
+        'err_fail' => 'Suggestion is unavailable right now. Please fill in manually.',
+    ],
 ];

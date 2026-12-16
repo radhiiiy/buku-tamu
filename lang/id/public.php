@@ -89,4 +89,16 @@ return [
             'host' => 'Pilih orang yang ingin Anda temui.',
         ],
     ],
+
+    // Saran otomatis (AI) di formulir
+    'ai' => [
+        'title' => 'Bingung mengisi? Ceritakan singkat keperluan Anda',
+        'sub' => 'Kami bantu menuliskan tujuan dan memilihkan orang yang tepat. Anda tetap bisa mengubahnya.',
+        'placeholder' => 'Contoh: mau antar kontrak ke bagian keuangan',
+        'button' => 'Bantu isi',
+        'done' => 'Sudah kami isi. Mohon periksa kembali.',
+        'no_host' => 'Belum menemukan orang yang cocok, silakan pilih sendiri.',
+        'err_empty' => 'Tulis keperluan Anda dulu (minimal 4 huruf).',
+        'err_fail' => 'Saran belum tersedia. Silakan isi manual.',
+    ],
 ];

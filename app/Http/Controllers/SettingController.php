@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Host;
 use App\Models\Setting;
 use App\Models\User;
+use App\Services\AiService;
 use App\Services\GoogleSheetsService;
 use App\Services\WhatsAppService;
 use Illuminate\Http\RedirectResponse;
@@ -31,6 +32,10 @@ class SettingController extends Controller
             'hosts' => $section === 'penerima' ? Host::withCount('visits')->orderBy('name')->get() : collect(),
             'prefs' => array_merge(User::DEFAULT_PREFS, $request->user()->prefs ?? []),
             'googleConfigured' => $google->configured(),
+            'aiEnabled' => app(AiService::class)->enabled(),
+            'aiDriver' => app(AiService::class)->driver(),
+            'aiModel' => app(AiService::class)->model(),
+            'ai_whatsapp' => Setting::bool('ai_whatsapp', true),
         ]);
     }
 
@@ -50,6 +55,14 @@ class SettingController extends Controller
         Setting::put('checkout_reminder', $request->boolean('checkout_reminder'));
 
         return redirect()->route('settings.show', 'profil')->with('success', 'Pengaturan disimpan.');
+    }
+
+    public function updateAi(Request $request): RedirectResponse
+    {
+        abort_unless($request->user()->isAdmin(), 403);
+        Setting::put('ai_whatsapp', $request->boolean('ai_whatsapp'));
+
+        return redirect()->route('settings.show', 'integrasi')->with('success', 'Pengaturan AI disimpan.');
     }
 
     public function updatePrivacy(Request $request): RedirectResponse

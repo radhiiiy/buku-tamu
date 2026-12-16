@@ -29,16 +29,17 @@
     </div>
 
     <div class="sec" style="margin-top:22px">{{ __('public.sec2') }}</div>
+    @include('partials.ai-suggest')
     <div class="field">
         <label for="purpose">{{ __('public.purpose') }} *</label>
-        <input id="purpose" name="purpose" type="text" class="input @error('purpose') err @enderror" value="{{ old('purpose') }}" maxlength="255" placeholder="{{ __('public.purpose_ph') }}" required data-req>
+        <input id="purpose" name="purpose" type="text" class="input @error('purpose') err @enderror" value="{{ old('purpose', $prefill['purpose']) }}" maxlength="255" placeholder="{{ __('public.purpose_ph') }}" required data-req>
         @error('purpose') <div class="error-text">{{ $message }}</div> @enderror
     </div>
     <div class="field">
         <label for="host_id">{{ __('public.host') }} *</label>
         <select id="host_id" name="host_id" class="input @error('host_id') err @enderror" required data-req>
             <option value="">{{ __('public.choose') }}</option>
-            @foreach ($hosts as $h) <option value="{{ $h->id }}" @selected((string) old('host_id') === (string) $h->id)>{{ $h->label }}</option> @endforeach
+            @foreach ($hosts as $h) <option value="{{ $h->id }}" @selected((string) old('host_id', $prefill['host_id']) === (string) $h->id)>{{ $h->label }}</option> @endforeach
         </select>
         @error('host_id') <div class="error-text">{{ $message }}</div> @enderror
     </div>
@@ -53,4 +54,4 @@
     <p class="center muted xs" style="margin-top:14px">{{ __('public.form_foot') }}</p>
 </form>
 @endsection
-@push('scripts') <script src="{{ asset('js/public.js') }}" defer></script> @endpush
+@push('scripts') <script src="{{ asset('js/public.js') }}" defer></script><script src="{{ asset('js/ai-suggest.js') }}" defer></script> @endpush

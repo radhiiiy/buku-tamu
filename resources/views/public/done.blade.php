@@ -1,5 +1,6 @@
 @extends('layouts.public')
 @section('title', __('public.done_title'))
+@section('no-chat', '1')
 @section('content')
     <div class="p-top">
         <div class="p-brand sapa">Trimas Visitor.</div>

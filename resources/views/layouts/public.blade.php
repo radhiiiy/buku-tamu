@@ -13,6 +13,9 @@
 
 <body>
     <div class="public">@yield('content')</div>
+    @unless (View::hasSection('no-chat'))
+        @include('partials.chatbot')
+    @endunless
     @stack('scripts')
 </body>
 

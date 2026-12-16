@@ -26,6 +26,7 @@ class Setting extends Model
         'require_confirmation' => true,
         'checkout_reminder' => true,
         'phone_export_enabled' => false,
+        'ai_whatsapp' => true,
     ];
 
     private const CACHE = 'settings.cache';

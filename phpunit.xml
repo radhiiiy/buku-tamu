@@ -23,6 +23,11 @@
         <env name="MAIL_MAILER" value="array"/>
         <env name="WHATSAPP_DRIVER" value="log"/>
         <env name="FONNTE_TOKEN" value=""/>
+        <env name="AI_DRIVER" value="none"/>
+        <env name="GEMINI_API_KEY" value=""/>
+        <env name="GEMINI_ENDPOINT" value="https://generativelanguage.googleapis.com/v1beta"/>
+        <env name="OPENAI_COMPAT_KEY" value=""/>
+        <env name="AI_MAX_PER_MINUTE" value="10"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="GOOGLE_CLIENT_ID" value="test-client"/>
