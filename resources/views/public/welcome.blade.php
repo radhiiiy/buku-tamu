@@ -33,6 +33,6 @@
 </div>
 <div class="p-foot">
     <span style="color:#177a52"><x-icon name="shield" :size="14" /></span> {{ __('public.privacy') }}<br>
-    <a href="mailto:{{ $office['email'] }}">{{ __('public.help') }}</a>
+    <a href="{{ $office['help_url'] }}" target="_blank" rel="noopener">{{ __('public.help') }}</a>
 </div>
 @endsection

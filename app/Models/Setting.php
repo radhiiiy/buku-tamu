@@ -22,6 +22,7 @@ class Setting extends Model
         'office_tagline' => 'a ro - ro ferry company',
         'office_address' => '',
         'reception_email' => 'resepsionis@example.com',
+        'reception_phone' => '',
         'timezone' => 'Asia/Jakarta',
         'require_confirmation' => true,
         'checkout_reminder' => true,
@@ -69,6 +70,26 @@ class Setting extends Model
             'tagline' => static::get('office_tagline'),
             'address' => static::get('office_address'),
             'email' => static::get('reception_email'),
+            'phone' => static::get('reception_phone'),
+            'help_url' => static::helpUrl(),
         ];
+    }
+
+    /** Tautan bantuan: WhatsApp resepsionis jika nomor diisi (langsung terbuka di HP/PC), selain itu email. */
+    public static function helpUrl(): string
+    {
+        $digits = preg_replace('/\D+/', '', (string) static::get('reception_phone'));
+        if ($digits !== '') {
+            $cc = (string) config('whatsapp.country_code', '62');
+            if (str_starts_with($digits, '0')) {
+                $digits = $cc.substr($digits, 1);
+            } elseif (! str_starts_with($digits, $cc)) {
+                $digits = $cc.$digits;
+            }
+
+            return 'https://wa.me/'.$digits.'?text='.rawurlencode('Halo resepsionis, saya butuh bantuan terkait buku tamu.');
+        }
+
+        return 'mailto:'.static::get('reception_email').'?subject='.rawurlencode('Bantuan buku tamu');
     }
 }

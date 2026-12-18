@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'greeting' => 'Hello! Welcome to :office. How can I help with your visit?',
+    'greeting' => 'Hi, I\'m Trivi! Welcome to :office. How can I help with your visit?',
 
     'q' => [
         'booking' => 'How to book a visit',
@@ -35,7 +35,7 @@ return [
     'days' => [1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday', 7 => 'Sunday'],
 
     'rules' => [
-        'greeting' => 'Hello! Welcome to :office. How can I help with your visit?',
+        'greeting' => 'Hi, I\'m Trivi! Welcome to :office. How can I help with your visit?',
         'visit' => "To visit right now without a booking:\n1. Open the visit page with the button below.\n2. Enter your name, WhatsApp number, purpose, and who you want to meet.\n3. Submit and wait for reception to confirm.",
         'booking' => "Sure! You can book a visit in these steps:\n1. Choose a date.\n2. Choose an available time.\n3. Fill in your details and purpose.\n4. Choose the employee you want to meet.\n\nYour booking is then sent to reception for approval and you will be notified on WhatsApp.\n\nTimes still available:\n:slots",
         'availability' => "Times still available (an employee is free):\n:slots\n\nPick the time you like with the booking button below.",

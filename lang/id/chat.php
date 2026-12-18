@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'greeting' => 'Halo! Selamat datang di :office. Ada yang bisa saya bantu terkait kunjungan Anda?',
+    'greeting' => 'Halo aku Trivi! Selamat datang di :office. Ada yang bisa saya bantu terkait kunjungan Anda?',
 
     // Tombol cepat
     'q' => [
@@ -38,7 +38,7 @@ return [
 
     // Jawaban cadangan saat AI mati / gagal
     'rules' => [
-        'greeting' => 'Halo! Selamat datang di :office. Ada yang bisa saya bantu terkait kunjungan Anda?',
+        'greeting' => 'Halo aku Trivi! Selamat datang di :office. Ada yang bisa saya bantu terkait kunjungan Anda?',
         'visit' => "Untuk berkunjung sekarang tanpa booking:\n1. Buka halaman kunjungan lewat tombol di bawah.\n2. Isi nama, nomor WhatsApp, tujuan, dan orang yang ingin ditemui.\n3. Kirim, lalu tunggu konfirmasi dari resepsionis.",
         'booking' => "Tentu! Anda dapat melakukan booking dengan langkah berikut:\n1. Pilih tanggal kunjungan.\n2. Pilih jam yang tersedia.\n3. Isi biodata dan keperluan.\n4. Pilih karyawan yang ingin ditemui.\n\nSetelah itu, booking Anda diteruskan ke resepsionis untuk persetujuan dan Anda diberi kabar lewat WhatsApp.\n\nJam yang masih tersedia:\n:slots",
         'availability' => "Jam yang masih tersedia (ada karyawan kosong):\n:slots\n\nPilih jam yang Anda mau lewat tombol booking di bawah.",

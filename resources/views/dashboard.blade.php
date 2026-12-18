@@ -79,7 +79,7 @@
         <div><h2>Kunjungan terbaru</h2><p class="sub">Daftar tamu hari ini · {{ $total }} kunjungan</p></div>
         <form method="GET" class="toolbar" style="padding:0">
             <input type="hidden" name="range" value="{{ $range }}">
-            <div class="search" style="min-width:260px"><x-icon name="search" :size="16" /><input class="input" type="search" name="q" value="{{ $q }}" placeholder="Cari nama atau instansi..."></div>
+            <div class="search" style=""><x-icon name="search" :size="16" /><input class="input" type="search" name="q" value="{{ $q }}" placeholder="Cari nama atau instansi..."></div>
             <select name="status" class="input" style="width:170px" data-autosubmit aria-label="Status">
                 <option value="">Semua status</option>
                 @foreach (\App\Models\Visit::STATUSES as $k => $l) <option value="{{ $k }}" @selected($statusFilter === $k)>{{ $l }}</option> @endforeach

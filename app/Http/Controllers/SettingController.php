@@ -21,7 +21,7 @@ class SettingController extends Controller
             'section' => $section,
             'office' => [
                 'name' => Setting::get('office_name'), 'location' => Setting::get('office_location'),
-                'address' => Setting::get('office_address'), 'email' => Setting::get('reception_email'),
+                'address' => Setting::get('office_address'), 'email' => Setting::get('reception_email'), 'phone' => Setting::get('reception_phone'),
             ],
             'require_confirmation' => Setting::bool('require_confirmation', true),
             'checkout_reminder' => Setting::bool('checkout_reminder', true),
@@ -46,7 +46,8 @@ class SettingController extends Controller
             'office_location' => ['nullable', 'string', 'max:120'],
             'office_address' => ['nullable', 'string', 'max:255'],
             'reception_email' => ['required', 'email', 'max:150'],
-        ], ['office_name.required' => 'Nama kantor wajib diisi.', 'reception_email.required' => 'Email resepsionis wajib diisi.', 'reception_email.email' => 'Format email tidak valid.']);
+            'reception_phone' => ['nullable', 'regex:/^\+?[0-9\s\-]{8,20}$/'],
+        ], ['office_name.required' => 'Nama kantor wajib diisi.', 'reception_email.required' => 'Email resepsionis wajib diisi.', 'reception_email.email' => 'Format email tidak valid.', 'reception_phone.regex' => 'Nomor WhatsApp tidak valid (contoh: 0812 3456 7890).']);
 
         foreach ($data as $k => $v) {
             Setting::put($k, $v ?? '');

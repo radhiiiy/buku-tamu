@@ -4,7 +4,7 @@
 <div class="p-back">
     <a class="sq" href="{{ route('public.welcome') }}" aria-label="Kembali"><x-icon name="arrow-left" /></a>
     <b>{{ __('public.guestbook') }}</b>
-    <a class="help" href="mailto:{{ $office['email'] }}" aria-label="Bantuan"><x-icon name="help" :size="22" /></a>
+    <a class="help" href="{{ $office['help_url'] }}" target="_blank" rel="noopener" aria-label="Bantuan"><x-icon name="help" :size="22" /></a>
 </div>
 <h1 class="p-title">{{ __('public.form_title') }}</h1>
 <p class="p-sub">{{ __('public.form_sub') }}</p>

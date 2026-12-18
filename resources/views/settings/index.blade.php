@@ -22,6 +22,7 @@
                 <div class="field"><label for="office_location">Nama lokasi</label><input id="office_location" name="office_location" class="input" value="{{ old('office_location', $office['location']) }}"></div>
                 <div class="field span2"><label for="office_address">Alamat kantor</label><input id="office_address" name="office_address" class="input" value="{{ old('office_address', $office['address']) }}"></div>
                 <div class="field"><label for="reception_email">Email resepsionis</label><input id="reception_email" name="reception_email" type="email" class="input @error('reception_email') err @enderror" value="{{ old('reception_email', $office['email']) }}">@error('reception_email')<div class="error-text">{{ $message }}</div>@enderror</div>
+                <div class="field"><label for="reception_phone">WhatsApp resepsionis</label><input id="reception_phone" name="reception_phone" type="tel" inputmode="tel" class="input @error('reception_phone') err @enderror" placeholder="0812 3456 7890" value="{{ old('reception_phone', $office['phone']) }}">@error('reception_phone')<div class="error-text">{{ $message }}</div>@enderror<p class="hint">Jika diisi, tombol "Butuh bantuan?" membuka WhatsApp. Jika kosong, memakai email.</p></div>
                 <div class="field"><label for="tz">Zona waktu</label><select id="tz" class="input" disabled><option>{{ $timezone }}</option></select><p class="hint">Diatur lewat <code>APP_TIMEZONE</code> di .env.</p></div>
             </div>
             <hr class="sep">
