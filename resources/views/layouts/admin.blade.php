@@ -25,6 +25,9 @@
             'assistant' => ['Tanya data', 'search', route('assistant')],
             'settings' => ['Pengaturan', 'settings', route('settings.show', 'profil')],
         ];
+        if (auth()->user()->isAdmin()) {
+            $menu['database'] = ['Lihat database', 'file', route('database.index')];
+        }
     @endphp
     <div class="app">
         <div class="scrim" id="scrim" aria-hidden="true"></div>

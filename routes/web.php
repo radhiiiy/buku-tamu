@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DatabaseViewerController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PublicBookingController;
@@ -79,6 +80,11 @@ Route::middleware('auth')->prefix('admin')->group(function () {
         Route::put('/{document}', 'update')->whereNumber('document')->name('update');
         Route::post('/{document}/selesai', 'complete')->whereNumber('document')->name('complete');
         Route::delete('/{document}', 'destroy')->whereNumber('document')->name('destroy');
+    });
+
+    Route::controller(DatabaseViewerController::class)->prefix('database')->name('database.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/{table}', 'show')->name('show');
     });
 
     Route::controller(ReportController::class)->group(function () {
