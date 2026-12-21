@@ -30,6 +30,7 @@ $paths = [
     'chat' => '<path d="M20.5 12a8 8 0 0 1-11.6 7.1L4 20.5l1.3-4.3A8 8 0 1 1 20.5 12z"/>',
     'refresh' => '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/>',
     'arrow-down' => '<path d="M12 5v14M6 13l6 6 6-6"/>',
+    'inbox' => '<path d="M4 13 6.5 5h11L20 13v6H4z"/><path d="M4 13h5l1 2.5h4l1-2.5h5"/>',
     'exclaim' => '<path d="M12 7v6M12 17h.01"/>',
 ];
 @endphp

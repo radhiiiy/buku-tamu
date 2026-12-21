@@ -20,6 +20,7 @@
             'dashboard' => ['Dashboard', 'grid', route('dashboard')],
             'visits' => ['Data kunjungan', 'users', route('visits.index')],
             'bookings' => ['Booking kunjungan', 'calendar', route('bookings.index')],
+            'documents' => ['Buku dokumen', 'inbox', route('documents.index')],
             'reports' => ['Laporan', 'file', route('reports.index')],
             'assistant' => ['Tanya data', 'search', route('assistant')],
             'settings' => ['Pengaturan', 'settings', route('settings.show', 'profil')],

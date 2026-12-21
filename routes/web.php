@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PublicBookingController;
 use App\Http\Controllers\PublicVisitController;
@@ -66,6 +67,18 @@ Route::middleware('auth')->prefix('admin')->group(function () {
         Route::post('/{booking}/tolak', 'reject')->whereNumber('booking')->name('bookings.reject');
         Route::post('/{booking}/batal', 'cancel')->whereNumber('booking')->name('bookings.cancel');
         Route::post('/{booking}/checkin', 'checkIn')->whereNumber('booking')->name('bookings.checkin');
+    });
+
+    Route::controller(DocumentController::class)->prefix('dokumen')->name('documents.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/tambah', 'create')->name('create');
+        Route::get('/ekspor', 'export')->name('export');
+        Route::post('/', 'store')->name('store');
+        Route::get('/{document}', 'show')->whereNumber('document')->name('show');
+        Route::get('/{document}/ubah', 'edit')->whereNumber('document')->name('edit');
+        Route::put('/{document}', 'update')->whereNumber('document')->name('update');
+        Route::post('/{document}/selesai', 'complete')->whereNumber('document')->name('complete');
+        Route::delete('/{document}', 'destroy')->whereNumber('document')->name('destroy');
     });
 
     Route::controller(ReportController::class)->group(function () {

@@ -306,6 +306,18 @@ select.input {
     background: #eceff5;
     color: #5b6784;
 }
+.pill-diterima,
+.pill-diproses {
+    background: #fdf1dc;
+    color: #95600a;
+}
+
+.pill-diserahkan,
+.pill-terkirim {
+    background: #e3f4e9;
+    color: #1f7a45;
+}
+
 .pill-ditolak {
     background: #fde4e1;
     color: var(--red);

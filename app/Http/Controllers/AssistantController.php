@@ -27,6 +27,8 @@ class AssistantController extends Controller
                 'Rata-rata durasi kunjungan minggu ini',
                 'Daftar booking minggu depan',
                 'Tamu per instansi bulan ini, 10 teratas',
+                'Surat masuk yang belum diserahkan',
+                'Dokumen per jenis bulan ini',
             ],
         ]);
     }

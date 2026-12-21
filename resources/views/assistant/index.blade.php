@@ -6,11 +6,11 @@
 <div class="cb-page">
     <header class="cb-head">
         <span class="cb-avatar"><x-icon name="bot" :size="22" /></span>
-        <div class="cb-who"><b>TRIMAS Data Assistant</b><div class="cb-meta"><small>Tanya data kunjungan &amp; booking</small><span class="cb-online">{{ $aiEnabled ? 'AI aktif' : 'Mode aturan' }}</span></div></div>
+        <div class="cb-who"><b>TRIMAS Data Assistant</b><div class="cb-meta"><small>Tanya data kunjungan, booking &amp; dokumen</small><span class="cb-online">{{ $aiEnabled ? 'AI aktif' : 'Mode aturan' }}</span></div></div>
     </header>
 
     <div class="cb-body" role="log" aria-live="polite">
-        <div class="cb-msg cb-bot">Halo {{ auth()->user()->name }}! Tanyakan apa saja soal data kunjungan atau booking. Nomor WhatsApp tamu tidak pernah saya tampilkan.</div>
+        <div class="cb-msg cb-bot">Halo {{ auth()->user()->name }}! Tanyakan apa saja soal data kunjungan, booking, atau dokumen. Nomor WhatsApp tamu tidak pernah saya tampilkan.</div>
 
         @if ($errors->has('q'))
             <div class="cb-msg cb-bot cb-err">Pertanyaan maksimal 300 karakter.</div>
@@ -38,7 +38,7 @@
                     <p>{{ $result['interpretation'] }}</p>
                     <p class="cb-sub">
                         @if ($result['source'] === 'ai')
-                            Dibaca oleh AI ({{ $aiModel }}). Hanya teks pertanyaan yang dikirim ke AI, bukan data tamu. Angka dihitung oleh sistem.
+                            Dibaca oleh AI ({{ $aiModel }}). Hanya teks pertanyaan yang dikirim ke AI, bukan data tamu atau isi buku dokumen. Angka dihitung oleh sistem.
                         @else
                             Dibaca dengan aturan sederhana{{ $aiEnabled ? ' (AI sedang tidak tersedia)' : ' (AI belum diaktifkan)' }}. Bila kurang pas, sebut periode dan nama dengan jelas.
                         @endif
