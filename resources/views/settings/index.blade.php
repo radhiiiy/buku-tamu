@@ -34,7 +34,7 @@
 
     @elseif ($section === 'tim')
         <h2>Tim &amp; akses</h2><p class="sub" style="margin-bottom:18px">Petugas yang dapat masuk ke dasbor.</p>
-        <table class="t"><thead><tr><th>Nama</th><th>Peran</th><th>Ekspor nomor WhatsApp</th></tr></thead><tbody>
+        <table class="t t-cards"><thead><tr><th>Nama</th><th>Peran</th><th>Ekspor nomor WhatsApp</th></tr></thead><tbody>
         @foreach ($members as $m)
             <tr><td><span class="name">{{ $m->name }}</span><small>{{ $m->email }}</small></td><td>{{ $m->roleLabel() }}</td>
             <td>@if ($me->isAdmin())
@@ -62,20 +62,25 @@
         @unless ($waEnabled)
             <div class="alert alert-warn">WhatsApp belum aktif: pesan hanya ditulis ke log. Isi <code>WHATSAPP_DRIVER=fonnte</code> dan <code>FONNTE_TOKEN</code> di .env.</div>
         @endunless
-        <div class="table-wrap">
-        <table class="t"><thead><tr><th>Nama</th><th>Tim / divisi</th><th>Email penerima</th><th>WhatsApp</th><th>Status</th><th></th></tr></thead><tbody>
+        <ul class="host-list">
         @forelse ($hosts as $h)
             @php $bag = $errors->getBag('host'.$h->id); @endphp
-            <tr>
-                <td><input form="hf{{ $h->id }}" name="name" class="input" value="{{ $h->name }}" required maxlength="100" aria-label="Nama" @disabled(! $me->isAdmin())></td>
-                <td><input form="hf{{ $h->id }}" name="team" class="input" value="{{ $h->team }}" maxlength="100" aria-label="Tim" @disabled(! $me->isAdmin())></td>
-                <td><input form="hf{{ $h->id }}" name="email" type="email" class="input @if ($bag->has('email')) err @endif" value="{{ $h->email }}" maxlength="150" placeholder="nama@perusahaan.co.id" aria-label="Email" @disabled(! $me->isAdmin())>
-                    @if ($bag->has('email') || $bag->has('name'))<div class="error-text">{{ $bag->first('email') ?: $bag->first('name') }}</div>@elseif (! $h->email)<div class="hint">Belum ada email, hanya notifikasi dasbor.</div>@endif</td>
-                <td><input form="hf{{ $h->id }}" name="phone" type="tel" class="input @if ($bag->has('phone')) err @endif" value="{{ $h->phone }}" maxlength="20" placeholder="0812 3456 7890" aria-label="WhatsApp" @disabled(! $me->isAdmin())>
-                    @if ($bag->has('phone'))<div class="error-text">{{ $bag->first('phone') }}</div>@endif</td>
-                <td><x-pill :status="$h->is_active ? 'berkunjung' : 'menunggu'" :label="$h->is_active ? 'Aktif' : 'Nonaktif'" /></td>
-                <td>@if ($me->isAdmin())
-                    <div class="cell-act">
+            <li class="host">
+                <div class="host-head"><b>{{ $h->name }}</b><x-pill :status="$h->is_active ? 'berkunjung' : 'menunggu'" :label="$h->is_active ? 'Aktif' : 'Nonaktif'" /></div>
+                <div class="host-fields">
+                <label class="host-field"><span>Nama</span>
+                    <input form="hf{{ $h->id }}" name="name" class="input" value="{{ $h->name }}" required maxlength="100" aria-label="Nama" @disabled(! $me->isAdmin())></label>
+                <label class="host-field"><span>Tim / divisi</span>
+                    <input form="hf{{ $h->id }}" name="team" class="input" value="{{ $h->team }}" maxlength="100" aria-label="Tim" @disabled(! $me->isAdmin())></label>
+                <label class="host-field"><span>Email penerima</span>
+                    <input form="hf{{ $h->id }}" name="email" type="email" class="input @if ($bag->has('email')) err @endif" value="{{ $h->email }}" maxlength="150" placeholder="nama@perusahaan.co.id" aria-label="Email" @disabled(! $me->isAdmin())>
+                    @if ($bag->has('email') || $bag->has('name'))<div class="error-text">{{ $bag->first('email') ?: $bag->first('name') }}</div>@elseif (! $h->email)<div class="hint">Belum ada email, hanya notifikasi dasbor.</div>@endif</label>
+                <label class="host-field"><span>WhatsApp</span>
+                    <input form="hf{{ $h->id }}" name="phone" type="tel" class="input @if ($bag->has('phone')) err @endif" value="{{ $h->phone }}" maxlength="20" placeholder="0812 3456 7890" aria-label="WhatsApp" @disabled(! $me->isAdmin())>
+                    @if ($bag->has('phone'))<div class="error-text">{{ $bag->first('phone') }}</div>@endif</label>
+                </div>
+                @if ($me->isAdmin())
+                    <div class="host-actions">
                         <button form="hf{{ $h->id }}" class="btn btn-sm btn-primary" type="submit">Simpan</button>
                         <button form="ht{{ $h->id }}" class="btn btn-sm" type="submit">{{ $h->is_active ? 'Nonaktifkan' : 'Aktifkan' }}</button>
                         @if ($h->visits_count === 0)<button form="hd{{ $h->id }}" class="btn btn-sm" type="submit" onclick="return confirm('Hapus {{ e($h->name) }}?')">Hapus</button>@endif
@@ -83,13 +88,12 @@
                     <form id="hf{{ $h->id }}" method="POST" action="{{ route('settings.hosts.update', $h) }}">@csrf @method('PUT')</form>
                     <form id="ht{{ $h->id }}" method="POST" action="{{ route('settings.hosts.toggle', $h) }}">@csrf</form>
                     <form id="hd{{ $h->id }}" method="POST" action="{{ route('settings.hosts.destroy', $h) }}">@csrf @method('DELETE')</form>
-                @endif</td>
-            </tr>
+                @endif
+            </li>
         @empty
-            <tr><td colspan="6" class="center muted" style="padding:30px">Belum ada penerima.</td></tr>
+            <li class="host center muted">Belum ada penerima.</li>
         @endforelse
-        </tbody></table>
-        </div>
+        </ul>
         @if ($me->isAdmin())
             @php $nb = $errors->getBag('hostNew'); @endphp
             <hr class="sep" style="margin-top:26px"><h2 style="font-size:16px;margin-bottom:14px">Tambah penerima</h2>

@@ -31,4 +31,4 @@
     <p class="center muted xs" style="margin-top:14px">{{ __('public.booking.next_hint') }}</p>
 </form>
 @endsection
-@push('scripts') <script src="{{ asset('js/booking.js') }}" defer></script> @endpush
+@push('scripts') <script src="{{ asset('js/booking.js') }}?v={{ filemtime(public_path('js/booking.js')) }}" defer></script> @endpush

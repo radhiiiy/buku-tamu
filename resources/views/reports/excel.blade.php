@@ -10,7 +10,7 @@
 <form id="export-form" method="POST" action="{{ route('reports.excel.store') }}" data-query="{{ http_build_query($q) }}" data-preview="{{ route('reports.preview') }}">
     @csrf
     @foreach ($q as $k => $v)<input type="hidden" name="{{ $k }}" value="{{ $v }}">@endforeach
-    <div class="grid-main" style="grid-template-columns:1fr 330px;margin-bottom:22px">
+    <div class="grid-main" style="margin-bottom:22px">
         <div class="card">
             <h2 style="margin-bottom:18px">Format &amp; isi laporan</h2>
             <div class="radio-cards">

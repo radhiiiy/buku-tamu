@@ -11,9 +11,9 @@
     </div>
 </div>
 
-<form method="GET" class="card" style="display:grid;grid-template-columns:2fr 1.1fr 1.1fr auto;gap:16px;align-items:end;margin-bottom:22px">
+<form method="GET" class="card filter-grid">
     <div><label class="xs muted">Periode laporan</label>
-        <div style="display:flex;gap:8px;align-items:center"><input class="input" type="date" name="from" value="{{ $f['from']->format('Y-m-d') }}" aria-label="Dari"><span class="muted">–</span><input class="input" type="date" name="to" value="{{ $f['to']->format('Y-m-d') }}" aria-label="Sampai"></div></div>
+        <div class="date-range"><input class="input" type="date" name="from" value="{{ $f['from']->format('Y-m-d') }}" aria-label="Dari"><span class="muted">–</span><input class="input" type="date" name="to" value="{{ $f['to']->format('Y-m-d') }}" aria-label="Sampai"></div></div>
     <div><label class="xs muted">Status kunjungan</label>
         <select class="input" name="status"><option value="all">Semua status</option>@foreach (\App\Models\Visit::STATUSES as $k => $l)<option value="{{ $k }}" @selected($f['status'] === $k)>{{ $l }}</option>@endforeach</select></div>
     <div><label class="xs muted">Penanggung jawab</label>
@@ -33,7 +33,7 @@
     <div class="card card-flush">
         <div style="padding:22px 22px 14px"><h2>Rekap harian</h2><p class="sub">{{ count($daily) }} hari · seluruh tujuan dan penanggung jawab</p></div>
         <div class="table-wrap" style="max-height:440px;overflow-y:auto">
-            <table class="t">
+            <table class="t t-compact">
                 <thead><tr><th>Tanggal</th><th>Total</th><th>Menunggu</th><th>Berkunjung</th><th>Selesai</th></tr></thead>
                 <tbody>
                 @foreach ($daily as $d)

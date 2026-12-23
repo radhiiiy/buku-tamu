@@ -8,11 +8,11 @@
 
 <div class="card card-flush">
     <div class="table-wrap">
-        <table class="t">
+        <table class="t t-db">
             <thead><tr>@foreach ($columns as $c)<th title="{{ $c['type'] }}">{{ $c['name'] }}</th>@endforeach</tr></thead>
             <tbody>
             @forelse ($rows as $row)
-                <tr>@foreach ($columns as $c)<td>{{ $row[$c['name']] ?? '—' }}</td>@endforeach</tr>
+                <tr>@foreach ($columns as $c)<td title="{{ $row[$c['name']] ?? '' }}">{{ $row[$c['name']] ?? '—' }}</td>@endforeach</tr>
             @empty
                 <tr><td colspan="{{ count($columns) }}" class="center muted" style="padding:40px">Tabel ini masih kosong.</td></tr>
             @endforelse

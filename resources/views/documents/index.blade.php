@@ -39,7 +39,7 @@
     </form>
 
     <div class="table-wrap">
-        <table class="t">
+        <table class="t t-cards">
             <thead><tr><th>Kode / tanggal</th><th>Perihal</th><th>Pengirim</th><th>Penerima</th><th>Status</th><th>Aksi</th></tr></thead>
             <tbody>
             @forelse ($list as $d)

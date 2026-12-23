@@ -17,7 +17,7 @@
     </div>
 </div>
 
-<div class="grid-main" style="grid-template-columns:1fr 330px">
+<div class="grid-main">
     <div class="card">
         <x-pill :status="$document->status" :label="$document->status_label" />
         @foreach ([

@@ -87,7 +87,7 @@
         </form>
     </div>
     <div class="table-wrap">
-        <table class="t">
+        <table class="t t-cards">
             <thead><tr><th>Nama tamu</th><th>Bertemu dengan</th><th>Tujuan</th><th>Masuk</th><th>Status</th><th>Aksi</th></tr></thead>
             <tbody>
             @forelse ($recent as $v)

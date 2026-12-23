@@ -1,5 +1,5 @@
 <div class="table-wrap">
-    <table class="t bk">
+    <table class="t bk t-cards">
         <thead><tr><th>Pengunjung / kode</th><th>Jadwal kunjungan</th><th>Bertemu dengan</th><th>Status</th><th>Aksi</th></tr></thead>
         <tbody>
         @forelse ($rows as $b)

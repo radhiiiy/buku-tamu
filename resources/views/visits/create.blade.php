@@ -6,7 +6,7 @@
 <a class="back" href="{{ route('visits.index') }}"><x-icon name="arrow-left" :size="14" /> Data kunjungan</a>
 <div class="page-head"><div><h1>Tambah tamu</h1><p>Daftarkan tamu secara manual melalui resepsionis.</p></div></div>
 
-<div class="grid-main" style="grid-template-columns:1fr 330px">
+<div class="grid-main">
     <form class="card" method="POST" action="{{ route('visits.store') }}" novalidate>
         @csrf
         <h2>Identitas tamu</h2><p class="sub" style="margin-bottom:20px">Kolom bertanda * wajib diisi.</p>

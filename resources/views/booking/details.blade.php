@@ -54,4 +54,4 @@
     <p class="center muted xs" style="margin-top:14px">{{ __('public.form_foot') }}</p>
 </form>
 @endsection
-@push('scripts') <script src="{{ asset('js/booking.js') }}" defer></script><script src="{{ asset('js/ai-suggest.js') }}" defer></script> @endpush
+@push('scripts') <script src="{{ asset('js/booking.js') }}?v={{ filemtime(public_path('js/booking.js')) }}" defer></script><script src="{{ asset('js/ai-suggest.js') }}?v={{ filemtime(public_path('js/ai-suggest.js')) }}" defer></script> @endpush

@@ -6,7 +6,7 @@
 <div class="page-head"><div><h1>Lihat database</h1><p>Hanya membaca. Data tidak bisa diubah dari halaman ini.</p></div></div>
 <div class="card card-flush">
     <div class="table-wrap">
-        <table class="t">
+        <table class="t t-cards">
             <thead><tr><th>Tabel</th><th>Jumlah baris</th><th>Aksi</th></tr></thead>
             <tbody>
             @foreach ($tables as $name => $count)

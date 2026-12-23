@@ -58,7 +58,7 @@
     <form id="bulk-form" method="POST" action="{{ route('visits.bulk') }}">@csrf<input type="hidden" name="action" value=""></form>
 
     <div class="table-wrap">
-        <table class="t">
+        <table class="t t-cards">
             <thead><tr><th style="width:36px"><input type="checkbox" id="select-all" aria-label="Pilih semua"></th><th>Tamu / instansi</th><th>Bertemu dengan</th><th>Tujuan</th><th>Masuk</th><th>Status</th><th>Aksi</th></tr></thead>
             <tbody>
             @forelse ($list as $v)

@@ -18,6 +18,23 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) setNav(false); });
   small.addEventListener('change', e => { if (!e.matches) document.body.classList.remove('nav-open'); });
 
+  // Tab pengaturan yang aktif selalu terlihat saat daftar tab digeser
+  const tabOn = $('.side-tabs a.on, .tabs a.on');
+  if (tabOn) tabOn.parentElement.scrollLeft = tabOn.offsetLeft - tabOn.parentElement.offsetLeft - 16;
+
+  // Cegah formulir terkirim dua kali dan tunjukkan bahwa sedang diproses
+  document.addEventListener('submit', e => {
+    const f = e.target;
+    if (e.defaultPrevented || f.method !== 'post' || f.id === 'export-form') return;
+    if (f.dataset.busy) { e.preventDefault(); return; }
+    f.dataset.busy = '1';
+    (e.submitter || f.querySelector('[type=submit]'))?.classList.add('is-busy');
+  });
+  window.addEventListener('pageshow', () => {
+    $$('form[data-busy]').forEach(f => delete f.dataset.busy);
+    $$('.is-busy').forEach(b => b.classList.remove('is-busy'));
+  });
+
   // Dropdown profil
   const pbtn = $('#profile-btn'), pmenu = $('#profile-menu');
   pbtn?.addEventListener('click', e => { e.stopPropagation(); pmenu.classList.toggle('open'); });
@@ -154,4 +171,17 @@
     mode.forEach(m => m.addEventListener('change', sync2)); sync2();
   }
   $$('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
+})();
+
+// Tabel responsif: salin judul kolom ke tiap sel agar bisa tampil sebagai kartu di ponsel (lihat .t-cards di CSS).
+(() => {
+  document.querySelectorAll('table.t-cards').forEach(table => {
+    const heads = [...table.querySelectorAll('thead th')].map(th => th.textContent.trim());
+    table.querySelectorAll('tbody tr').forEach(tr => {
+      [...tr.children].forEach((td, i) => {
+        if (td.colSpan > 1 || td.hasAttribute('data-label')) return;
+        td.setAttribute('data-label', heads[i] || '');
+      });
+    });
+  });
 })();

@@ -7,7 +7,7 @@
     <div><h1>Pusat notifikasi</h1><p>Semua pembaruan tamu dan aktivitas resepsionis.</p></div>
     <form method="POST" action="{{ route('notifications.read-all') }}">@csrf<button class="btn" type="submit">Tandai semua dibaca</button></form>
 </div>
-<div class="grid-main" style="grid-template-columns:1fr 330px">
+<div class="grid-main">
     <div class="card card-flush" style="padding-bottom:20px">
         <nav class="tabs">
             <a class="{{ $tab === 'all' ? 'on' : '' }}" href="{{ route('notifications.index') }}">Semua</a>

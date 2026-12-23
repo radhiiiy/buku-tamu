@@ -3,14 +3,14 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="poll-url" content="{{ route('notifications.poll') }}">
     <title>@yield('title', 'Dasbor') · {{ config('app.name') }}</title>
     <link rel="icon" type="image/png" href="{{ asset('images/favicon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
 </head>
 
 <body>
@@ -29,6 +29,7 @@
             $menu['database'] = ['Lihat database', 'file', route('database.index')];
         }
     @endphp
+    <a class="skip" href="#isi">Langsung ke isi</a>
     <div class="app">
         <div class="scrim" id="scrim" aria-hidden="true"></div>
         <aside class="sidebar" id="sidebar" aria-label="Menu utama">
@@ -81,7 +82,7 @@
                 </div>
             </header>
 
-            <main class="content">
+            <main class="content" id="isi">
                 @if (session('success'))
                     <div class="alert alert-ok" id="flash-toast" role="status">{{ session('success') }}</div>
                 @endif
@@ -94,7 +95,7 @@
     </div>
     <div id="toast" class="toast" role="status"></div>
     @stack('modals')
-    <script src="{{ asset('js/admin.js') }}" defer></script>
+    <script src="{{ asset('js/admin.js') }}?v={{ filemtime(public_path('js/admin.js')) }}" defer></script>
 </body>
 
 </html>

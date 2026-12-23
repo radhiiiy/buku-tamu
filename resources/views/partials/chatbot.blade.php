@@ -40,5 +40,5 @@
         </section>
         <script type="application/json" id="cb-config">{!! json_encode($cbConfig, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) !!}</script>
     </div>
-    <script src="{{ asset('js/chatbot.js') }}" defer></script>
+    <script src="{{ asset('js/chatbot.js') }}?v={{ filemtime(public_path('js/chatbot.js')) }}" defer></script>
 @endif
