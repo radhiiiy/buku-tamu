@@ -14,6 +14,7 @@
   };
   navBtn?.addEventListener('click', () => setNav(!document.body.classList.contains('nav-open')));
   scrim?.addEventListener('click', () => setNav(false));
+  $('[data-nav-open]')?.addEventListener('click', () => setNav(true));
   side?.addEventListener('click', e => { if (e.target.closest('a')) document.body.classList.remove('nav-open'); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) setNav(false); });
   small.addEventListener('change', e => { if (!e.matches) document.body.classList.remove('nav-open'); });
@@ -21,6 +22,21 @@
   // Tab pengaturan yang aktif selalu terlihat saat daftar tab digeser
   const tabOn = $('.side-tabs a.on, .tabs a.on');
   if (tabOn) tabOn.parentElement.scrollLeft = tabOn.offsetLeft - tabOn.parentElement.offsetLeft - 16;
+
+  // Di ponsel hanya kolom cari yang tampil; filter lain dibuka lewat tombol "Filter"
+  $$('form.filters').forEach(f => {
+    const search = $('.search', f);
+    if (!search) return;
+    const used = $$('select, input[type=date]', f).filter(el => el.value).length;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn filter-toggle';
+    b.textContent = used ? `Filter (${used})` : 'Filter';
+    b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', () => b.setAttribute('aria-expanded', String(f.classList.toggle('is-open'))));
+    search.after(b);
+    f.classList.add('has-toggle');
+  });
 
   // Cegah formulir terkirim dua kali dan tunjukkan bahwa sedang diproses
   document.addEventListener('submit', e => {

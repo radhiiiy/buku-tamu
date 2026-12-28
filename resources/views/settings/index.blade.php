@@ -34,13 +34,13 @@
 
     @elseif ($section === 'tim')
         <h2>Tim &amp; akses</h2><p class="sub" style="margin-bottom:18px">Petugas yang dapat masuk ke dasbor.</p>
-        <table class="t t-cards"><thead><tr><th>Nama</th><th>Peran</th><th>Ekspor nomor WhatsApp</th></tr></thead><tbody>
+        <div class="table-wrap"><table class="t t-cards"><thead><tr><th>Nama</th><th>Peran</th><th>Ekspor nomor WhatsApp</th></tr></thead><tbody>
         @foreach ($members as $m)
             <tr><td><span class="name">{{ $m->name }}</span><small>{{ $m->email }}</small></td><td>{{ $m->roleLabel() }}</td>
             <td>@if ($me->isAdmin())
                 <form method="POST" action="{{ route('settings.members.permission', $m) }}">@csrf<button class="btn btn-sm">{{ $m->can_export_phone ? 'Diizinkan · Cabut' : 'Tidak · Izinkan' }}</button></form>
             @else {{ $m->can_export_phone ? 'Diizinkan' : 'Tidak' }} @endif</td></tr>
-        @endforeach</tbody></table>
+        @endforeach</tbody></table></div>
         @if ($me->isAdmin())
             <hr class="sep" style="margin-top:26px"><h2 style="font-size:16px;margin-bottom:14px">Tambah anggota</h2>
             <form method="POST" action="{{ route('settings.members.store') }}" class="form-grid">@csrf

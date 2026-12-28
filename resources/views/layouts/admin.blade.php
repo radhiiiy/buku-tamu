@@ -93,6 +93,16 @@
             </main>
         </div>
     </div>
+    <nav class="bottom-nav" aria-label="Navigasi cepat">
+        @foreach (['dashboard' => ['Beranda', 'grid'], 'visits' => ['Kunjungan', 'users']] as $key => [$label, $icon])
+            <a href="{{ $menu[$key][2] }}" class="{{ $nav === $key ? 'on' : '' }}"
+                @if ($nav === $key) aria-current="page" @endif><x-icon :name="$icon" :size="20" /><span>{{ $label }}</span></a>
+        @endforeach
+        <a href="{{ route('visits.create') }}" class="add"><x-icon name="plus" :size="20" /><span>Tambah</span></a>
+        <a href="{{ $menu['bookings'][2] }}" class="{{ $nav === 'bookings' ? 'on' : '' }}"
+            @if ($nav === 'bookings') aria-current="page" @endif><x-icon name="calendar" :size="20" /><span>Booking</span></a>
+        <button type="button" data-nav-open aria-controls="sidebar"><x-icon name="menu" :size="20" /><span>Menu</span></button>
+    </nav>
     <div id="toast" class="toast" role="status"></div>
     @stack('modals')
     <script src="{{ asset('js/admin.js') }}?v={{ filemtime(public_path('js/admin.js')) }}" defer></script>

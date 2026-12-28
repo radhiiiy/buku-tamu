@@ -3001,45 +3001,6 @@ img, svg, video { max-width: 100%; }
     .modal { padding: 22px 18px calc(20px + env(safe-area-inset-bottom)); border-radius: 18px; max-height: 92dvh; overflow-y: auto; }
     .overlay { padding: 12px; align-items: flex-end; }
 
-    /* tabel dengan .t-cards tampil sebagai daftar kartu */
-    .t.t-cards { min-width: 0; }
-    .t-cards thead { display: none; }
-    .t-cards, .t-cards tbody { display: block; }
-    .t-cards tr {
-        display: block;
-        margin: 12px 14px;
-        padding: 6px 14px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: #fff;
-    }
-    .t-cards td,
-    .card-flush .t.t-cards td:first-child,
-    .card-flush .t.t-cards td:last-child {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 14px;
-        padding: 10px 0;
-        text-align: right;
-        border-top: 1px solid var(--line);
-    }
-    .t-cards tr > td:first-child { border-top: 0; }
-    .t-cards td[data-label]:not([data-label=""])::before {
-        content: attr(data-label);
-        flex: none;
-        max-width: 42%;
-        color: var(--muted);
-        font-size: 11.5px;
-        font-weight: 600;
-        text-align: left;
-    }
-    .t-cards td > * { min-width: 0; }
-    .t-cards td small { text-align: right; }
-    .t-cards td[colspan] { display: block; text-align: center; }
-    .t-cards tr:has(td[colspan]) { border: 0; background: none; }
-    .t-cards td[data-label=""] { justify-content: flex-end; }
-    .t-cards tr:hover td { background: transparent; }
 
     /* tabel lain tetap bisa digeser, dengan petunjuk bayangan di tepi */
     .table-wrap { background:
@@ -3103,17 +3064,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input[type="checkb
 }
 
 @media (max-width: 640px) {
-    /* kartu tabel: label di kiri, isi bertumpuk di kanan */
-    .t-cards td[data-label]:not([data-label=""]),
-    .card-flush .t.t-cards td[data-label]:not([data-label=""]):first-child,
-    .card-flush .t.t-cards td[data-label]:not([data-label=""]):last-child {
-        display: grid; grid-template-columns: 34% minmax(0, 1fr); column-gap: 12px; row-gap: 2px;
-        text-align: left; overflow-wrap: anywhere;
-    }
-    .t-cards td[data-label]:not([data-label=""])::before { grid-column: 1; grid-row: 1 / span 3; max-width: none; align-self: center; }
-    .t-cards td[data-label]:not([data-label=""]) > * { grid-column: 2; justify-self: start; }
-    .t-cards td[data-label]:not([data-label=""]) small { text-align: left; margin: 0; }
-
     .host-actions > * { flex: 1; }
     .t.t-compact { min-width: 0; }
     .t-compact th, .t-compact td { padding: 10px 6px; font-size: 12px; }
@@ -3150,3 +3100,144 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input[type="checkb
 
 /* 901-1100px: tab pengaturan mendatar karena kolomnya sudah satu */
 @media (max-width: 1100px) { .set-grid { grid-template-columns: minmax(0, 1fr); } .side-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 12px; } }
+
+/* ═══════════════════════════════════════════════════════════
+   Responsif & kemudahan akses
+   ═══════════════════════════════════════════════════════════ */
+
+/* Tabel menjadi kartu berdasarkan lebar ruangnya, bukan lebar layar,
+   sehingga tombol aksi tidak pernah terpotong di tablet. */
+.table-wrap { container-type: inline-size; }
+@container (max-width: 860px) {
+    /* tabel dengan .t-cards tampil sebagai daftar kartu */
+    .t.t-cards { min-width: 0; }
+    .t-cards thead { display: none; }
+    .t-cards, .t-cards tbody { display: block; }
+    .t-cards tr {
+        display: block;
+        margin: 12px 14px;
+        padding: 6px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+    }
+    .t-cards td,
+    .card-flush .t.t-cards td:first-child,
+    .card-flush .t.t-cards td:last-child {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 0;
+        text-align: right;
+        border-top: 1px solid var(--line);
+    }
+    .t-cards tr > td:first-child { border-top: 0; }
+    .t-cards td[data-label]:not([data-label=""])::before {
+        content: attr(data-label);
+        flex: none;
+        max-width: 42%;
+        color: var(--muted);
+        font-size: 11.5px;
+        font-weight: 600;
+        text-align: left;
+    }
+    .t-cards td > * { min-width: 0; }
+    .t-cards td small { text-align: right; }
+    .t-cards td[colspan] { display: block; text-align: center; }
+    .t-cards tr:has(td[colspan]) { border: 0; background: none; }
+    .t-cards td[data-label=""] { justify-content: flex-end; }
+    .t-cards tr:hover td { background: transparent; }
+    /* kartu tabel: label di kiri, isi bertumpuk di kanan */
+    .t-cards td[data-label]:not([data-label=""]),
+    .card-flush .t.t-cards td[data-label]:not([data-label=""]):first-child,
+    .card-flush .t.t-cards td[data-label]:not([data-label=""]):last-child {
+        display: grid; grid-template-columns: 34% minmax(0, 1fr); column-gap: 12px; row-gap: 2px;
+        text-align: left; overflow-wrap: anywhere;
+    }
+    .t-cards td[data-label]:not([data-label=""])::before { grid-column: 1; grid-row: 1 / span 3; max-width: none; align-self: center; }
+    .t-cards td[data-label]:not([data-label=""]) > * { grid-column: 2; justify-self: start; }
+    .t-cards td[data-label]:not([data-label=""]) small { text-align: left; margin: 0; }
+
+
+    .t-cards tr { position: relative; }
+    .t-cards td:has(> .row-check) { position: absolute; top: 6px; right: 4px; z-index: 1; padding: 8px; border: 0; }
+    .t-cards td:has(> .row-check) + td { padding-right: 44px; border-top: 0; }
+    .t-cards .row-check { width: 22px; height: 22px; }
+    .card-flush .t.t-cards td[data-label]:not([data-label=""]):last-child:has(a, button),
+    .t.t-cards td[data-label]:not([data-label=""]):last-child:has(a, button) { display: block; }
+    .t.t-cards td[data-label]:not([data-label=""]):last-child:has(a, button)::before { content: none; }
+    .t-cards td:last-child .cell-act { display: flex; flex-wrap: wrap; gap: 8px; }
+    .t-cards td:last-child .cell-act > *,
+    .t-cards td:last-child > a, .t-cards td:last-child > form { flex: 1 1 130px; }
+    .t-cards td:last-child a,
+    .t-cards td:last-child button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; }
+    .t-cards td:last-child a:not(.btn) { border: 1px solid var(--line); border-radius: 10px; text-decoration: none; }
+    .t.t-cards td:last-child .cell-act { width: 100%; flex-direction: row; align-items: stretch; justify-content: stretch; }
+    .card-flush .t.t-cards tr > td:first-child, .t.t-cards tr > td:first-child { border-top: 0; }
+    .t.t-cards td.bk-act form, .t.t-cards td.bk-act .btn-confirm, .t.t-cards td.bk-act .btn-chip { width: 100%; }
+}
+@container (min-width: 600px) and (max-width: 860px) {
+    .t-cards tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px 14px; }
+    .t-cards tr { margin: 0; min-width: 0; }
+    .t-cards tr:has(td[colspan]) { grid-column: 1 / -1; }
+}
+
+/* sidebar laptop: judul tidak terpotong dua baris */
+.sidebar .brand { font-size: clamp(18px, 1.5vw, 26px); white-space: nowrap; }
+
+/* navigasi bawah & tombol filter hanya untuk layar kecil */
+.bottom-nav, .filter-toggle { display: none; }
+
+@media (max-width: 768px) {
+    body:has(.bottom-nav) .content { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+    .bottom-nav {
+        display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+        background: #fff; border-top: 1px solid var(--line);
+        padding: 6px max(4px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left));
+    }
+    .bottom-nav > * {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        min-height: 52px; min-width: 0; padding: 0; border: 0; border-radius: 12px; background: none;
+        color: var(--muted); font: 600 11px Inter, system-ui, sans-serif; text-decoration: none; cursor: pointer;
+    }
+    .bottom-nav > .on { color: var(--blue); background: var(--blue-soft); }
+    .bottom-nav > .add { color: #fff; background: var(--blue); }
+    body:has(.bottom-nav) .toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+    .crumb { min-width: 0; flex: 1; }
+    .crumb b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .profile #profile-btn > svg:last-child { display: none; }
+    .back { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+@media (max-width: 640px) {
+    .filters.has-toggle { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-bottom: 12px; }
+    .filters.has-toggle > * { grid-column: 1 / -1; }
+    .filters.has-toggle > .search { grid-column: 1; }
+    .filters.has-toggle > .filter-toggle { display: inline-flex; grid-column: 2; }
+    .filters.has-toggle:not(.is-open) > :not(.search, .filter-toggle, input[type="hidden"]) { display: none; }
+
+    .tabs { gap: 16px; scrollbar-width: none; }
+    .tabs a { flex: none; white-space: nowrap; }
+    /* semua menu pengaturan terlihat tanpa harus digeser */
+    .side-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+    .side-tabs a { display: flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; white-space: normal; }
+
+    .page-head .actions > *, .page-head .actions .btn { flex: 1 1 calc(50% - 6px); }
+    .page-head .actions .btn { padding-inline: 10px; }
+
+    /* ruang di bawah halaman tamu agar tombol asisten tidak menutupi tombol utama */
+    body:has(#cb) .public { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* layar sentuh: area ketuk minimal 44px dan tanpa zoom otomatis */
+@media (pointer: coarse), (max-width: 768px) {
+    .input, select.input, textarea.input { font-size: 16px; }
+    select.input { padding-right: 36px; text-overflow: ellipsis; }
+    .p-back .help { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; }
+    .pager a, .pager span { display: inline-grid; place-items: center; min-width: 40px; min-height: 40px; }
+    input[type="checkbox"]:not(.row-check, [role="switch"]), input[type="radio"] { min-width: 20px; min-height: 20px; }
+    .meta-row select { min-height: 40px; font-size: 16px; }
+    a.small.b { display: inline-block; padding-block: 8px; }
+}
