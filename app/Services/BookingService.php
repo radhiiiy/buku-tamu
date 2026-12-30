@@ -246,7 +246,7 @@ class BookingService
         $rows = [];
         $emails = [];
 
-        foreach (User::query()->get(['id', 'email', 'prefs']) as $user) {
+        foreach (User::query()->where(fn ($q) => $q->where('branch_id', $booking->branch_id)->orWhere('role', 'superadmin'))->get(['id', 'email', 'prefs']) as $user) {
             if ($user->pref('notify_dashboard')) {
                 $rows[] = [
                     'user_id' => $user->id, 'type' => $type, 'title' => $title, 'body' => $body, 'meta' => $meta,

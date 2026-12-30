@@ -22,7 +22,7 @@ class StoreBookingRequest extends FormRequest
             'guest_phone' => ['required', 'string', 'regex:/^\+?[0-9][0-9\s\-]{6,17}$/'],
             'guest_company' => ['nullable', 'string', 'max:150'],
             'purpose' => ['required', 'string', 'min:2', 'max:255'],
-            'host_id' => ['required', Rule::exists('hosts', 'id')->where('is_active', true)],
+            'host_id' => ['required', Rule::exists('hosts', 'id')->where('is_active', true)->where(fn ($q) => \App\Models\Branch::currentId() === null ? $q : $q->where('branch_id', \App\Models\Branch::currentId()))],
             'notes' => ['nullable', 'string', 'max:500'],
             'consent' => ['accepted'],
         ];

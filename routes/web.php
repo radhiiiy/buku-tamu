@@ -17,7 +17,7 @@ use App\Http\Controllers\VisitController;
 use Illuminate\Support\Facades\Route;
 
 // ── Buku tamu (publik, mobile) ────────────────────────────────────────────
-Route::name('public.')->controller(PublicVisitController::class)->group(function () {
+Route::middleware('branch:public')->name('public.')->controller(PublicVisitController::class)->group(function () {
     Route::get('/', 'welcome')->name('welcome');
     Route::get('/bahasa/{locale}', 'language')->whereIn('locale', ['id', 'en'])->name('lang');
     Route::get('/kunjungan', 'form')->name('form');
@@ -26,7 +26,7 @@ Route::name('public.')->controller(PublicVisitController::class)->group(function
 });
 
 // ── Booking kunjungan (publik, mobile) ────────────────────────────────────
-Route::name('public.booking')->controller(PublicBookingController::class)->prefix('booking')->group(function () {
+Route::middleware('branch:public')->name('public.booking')->controller(PublicBookingController::class)->prefix('booking')->group(function () {
     Route::get('/', 'schedule');
     Route::get('/slot', 'slots')->middleware('throttle:60,1')->name('.slots');
     Route::get('/data', 'details')->name('.details');
@@ -35,8 +35,8 @@ Route::name('public.booking')->controller(PublicBookingController::class)->prefi
 });
 
 // ── Saran AI untuk formulir publik (dibatasi per IP) ───────────────────────
-Route::post('/ai/saran', [AiSuggestionController::class, 'suggest'])->middleware('throttle:8,1')->name('public.ai.suggest');
-Route::post('/ai/chat', [ChatbotController::class, 'message'])->middleware('throttle:15,1')->name('public.ai.chat');
+Route::post('/ai/saran', [AiSuggestionController::class, 'suggest'])->middleware(['throttle:8,1', 'branch:public'])->name('public.ai.suggest');
+Route::post('/ai/chat', [ChatbotController::class, 'message'])->middleware(['throttle:15,1', 'branch:public'])->name('public.ai.chat');
 
 // ── Autentikasi resepsionis ───────────────────────────────────────────────
 Route::get('/masuk', [AuthController::class, 'create'])->middleware('guest')->name('login');
@@ -44,8 +44,15 @@ Route::post('/masuk', [AuthController::class, 'store'])->middleware(['guest', 't
 Route::post('/keluar', [AuthController::class, 'destroy'])->middleware('auth')->name('logout');
 
 // ── Dasbor resepsionis ────────────────────────────────────────────────────
-Route::middleware('auth')->prefix('admin')->group(function () {
+Route::middleware(['auth', 'branch'])->prefix('admin')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::controller(\App\Http\Controllers\BranchController::class)->prefix('cabang')->name('branches.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->name('store');
+        Route::put('/{branch}', 'update')->name('update');
+        Route::post('/{branch}/status', 'toggle')->name('toggle');
+    });
 
     Route::controller(VisitController::class)->group(function () {
         Route::get('/kunjungan', 'index')->name('visits.index');

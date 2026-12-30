@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ReportExport extends Model
 {
+    use BelongsToBranch;
+
     protected $guarded = [];
 
     protected function casts(): array

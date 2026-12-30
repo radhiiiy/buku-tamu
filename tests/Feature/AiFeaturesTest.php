@@ -56,7 +56,7 @@ beforeEach(function () {
     Mail::fake();
     $this->sari = Host::create(['name' => 'Sari Putri', 'team' => 'Tim Operasional', 'phone' => '081234567000']);
     $this->rina = Host::create(['name' => 'Rina Kusuma', 'team' => 'Keuangan']);
-    $this->admin = User::create(['name' => 'Levi', 'email' => 'levi@x.test', 'password' => 'password', 'role' => 'admin']);
+    $this->admin = User::create(['name' => 'Levi', 'email' => 'levi@x.test', 'password' => 'password', 'role' => 'superadmin']);
 });
 
 // ══ Saran tujuan & penanggung jawab ═══════════════════════════════════════

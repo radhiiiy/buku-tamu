@@ -27,7 +27,7 @@ class SettingController extends Controller
             'checkout_reminder' => Setting::bool('checkout_reminder', true),
             'phone_export_enabled' => Setting::bool('phone_export_enabled', false),
             'timezone' => config('app.timezone'),
-            'members' => $section === 'tim' ? User::orderBy('name')->get() : collect(),
+            'members' => $section === 'tim' ? User::when(\App\Models\Branch::currentId(), fn ($q, $id) => $q->where('branch_id', $id))->orderBy('name')->get() : collect(),
             'waEnabled' => app(WhatsAppService::class)->enabled(),
             'hosts' => $section === 'penerima' ? Host::withCount('visits')->orderBy('name')->get() : collect(),
             'prefs' => array_merge(User::DEFAULT_PREFS, $request->user()->prefs ?? []),
@@ -60,7 +60,7 @@ class SettingController extends Controller
 
     public function updateAi(Request $request): RedirectResponse
     {
-        abort_unless($request->user()->isAdmin(), 403);
+        abort_unless($request->user()->isSuperAdmin(), 403);
         Setting::put('ai_whatsapp', $request->boolean('ai_whatsapp'));
 
         return redirect()->route('settings.show', 'integrasi')->with('success', 'Pengaturan AI disimpan.');
@@ -68,7 +68,7 @@ class SettingController extends Controller
 
     public function updatePrivacy(Request $request): RedirectResponse
     {
-        abort_unless($request->user()->isAdmin(), 403);
+        abort_unless($request->user()->isSuperAdmin(), 403);
         Setting::put('phone_export_enabled', $request->boolean('phone_export_enabled'));
 
         return redirect()->route('settings.show', 'privasi')->with('success', 'Pengaturan privasi disimpan.');
@@ -83,7 +83,7 @@ class SettingController extends Controller
             'role' => ['required', 'in:resepsionis,admin'],
             'password' => ['required', 'string', 'min:8'],
         ]);
-        User::create($data);
+        User::create($data + ['branch_id' => \App\Models\Branch::currentId() ?: \App\Models\Branch::defaultId()]);
 
         return redirect()->route('settings.show', 'tim')->with('success', 'Anggota tim ditambahkan.');
     }
@@ -91,6 +91,7 @@ class SettingController extends Controller
     public function togglePhonePermission(Request $request, User $user): RedirectResponse
     {
         abort_unless($request->user()->isAdmin(), 403);
+        abort_unless($request->user()->isSuperAdmin() || $user->branch_id === $request->user()->branch_id, 403);
         $user->update(['can_export_phone' => ! $user->can_export_phone]);
 
         return redirect()->route('settings.show', 'tim')->with('success', 'Izin ekspor nomor WhatsApp untuk '.$user->name.($user->can_export_phone ? ' diaktifkan.' : ' dinonaktifkan.'));

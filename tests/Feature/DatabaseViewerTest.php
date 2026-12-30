@@ -14,7 +14,7 @@ it('hanya bisa dibuka admin', function () {
 });
 
 it('menampilkan tabel dan menyamarkan kolom rahasia', function () {
-    $admin = viewerUser('admin');
+    $admin = viewerUser('superadmin');
 
     $this->actingAs($admin)->get('/admin/database')->assertOk()->assertSee('users')->assertDontSee('password_reset_tokens');
     $this->get('/admin/database/users')->assertOk()->assertSee('admin@x.test')->assertSee('••••••')->assertDontSee($admin->password);

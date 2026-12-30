@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
 
         // Akun kantor (kata sandi awal: "password", segera ganti).
         User::firstOrCreate(['email' => 'levi@ruangkarya.co.id'], [
-            'name' => 'Levi', 'password' => 'password', 'role' => 'admin', 'can_export_phone' => true,
+            'name' => 'Levi', 'password' => 'password', 'role' => 'superadmin', 'can_export_phone' => true,
         ]);
         User::firstOrCreate(['email' => 'resepsionis@ruangkarya.co.id'], [
             'name' => 'Resepsionis', 'password' => 'password', 'role' => 'resepsionis',

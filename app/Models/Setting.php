@@ -30,6 +30,8 @@ class Setting extends Model
         'ai_whatsapp' => true,
     ];
 
+    private const BRANCH_COLUMNS = ['office_location' => 'location', 'office_address' => 'address', 'reception_email' => 'email', 'reception_phone' => 'phone'];
+
     private const CACHE = 'settings.cache';
 
     /** Seluruh pengaturan dimuat sekali per request (satu query), bukan satu query per pemanggilan get(). */
@@ -46,6 +48,10 @@ class Setting extends Model
 
     public static function get(string $key, mixed $default = null): mixed
     {
+        $column = self::BRANCH_COLUMNS[$key] ?? null;
+        if ($column && ($id = Branch::currentId()) && filled($value = Branch::find($id)?->$column)) {
+            return $value;
+        }
         $all = self::loaded();
 
         return array_key_exists($key, $all) ? $all[$key] : (self::DEFAULTS[$key] ?? $default);
@@ -58,6 +64,12 @@ class Setting extends Model
 
     public static function put(string $key, mixed $value): void
     {
+        $column = self::BRANCH_COLUMNS[$key] ?? null;
+        if ($column && ($id = Branch::currentId())) {
+            Branch::whereKey($id)->update([$column => $value]);
+
+            return;
+        }
         static::query()->updateOrCreate(['key' => $key], ['value' => json_encode($value)]);
         app()->forgetInstance(self::CACHE);
     }

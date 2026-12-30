@@ -13,6 +13,15 @@ class User extends Authenticatable
 
     public const DEFAULT_PREFS = ['notify_dashboard' => true, 'notify_email' => true, 'notify_sound' => false];
 
+    protected static function booted(): void
+    {
+        static::creating(function (User $user) {
+            if ($user->role !== 'superadmin') {
+                $user->branch_id ??= Branch::defaultId();
+            }
+        });
+    }
+
     protected function casts(): array
     {
         return [
@@ -32,12 +41,17 @@ class User extends Authenticatable
 
     public function isAdmin(): bool
     {
-        return $this->role === 'admin';
+        return in_array($this->role, ['admin', 'superadmin'], true);
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === 'superadmin';
     }
 
     public function roleLabel(): string
     {
-        return $this->isAdmin() ? 'Admin' : 'Resepsionis';
+        return $this->isSuperAdmin() ? 'Super admin' : ($this->isAdmin() ? 'Admin cabang' : 'Resepsionis');
     }
 
     public function notificationsFeed(): HasMany

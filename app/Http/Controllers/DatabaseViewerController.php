@@ -20,7 +20,7 @@ class DatabaseViewerController extends Controller
 
     public function index(Request $request): View
     {
-        abort_unless($request->user()->isAdmin(), 403);
+        abort_unless($request->user()->isSuperAdmin(), 403);
 
         return view('database.index', [
             'tables' => collect($this->tables())->mapWithKeys(fn ($t) => [$t => DB::table($t)->count()]),
@@ -29,7 +29,7 @@ class DatabaseViewerController extends Controller
 
     public function show(Request $request, string $table): View
     {
-        abort_unless($request->user()->isAdmin(), 403);
+        abort_unless($request->user()->isSuperAdmin(), 403);
         // Hanya nama tabel yang benar-benar ada di daftar yang boleh dibaca.
         abort_unless(in_array($table, $this->tables(), true), 404);
 

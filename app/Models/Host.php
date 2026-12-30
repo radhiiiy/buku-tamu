@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Host extends Model
 {
+    use BelongsToBranch;
+
     protected $guarded = [];
 
     protected function casts(): array

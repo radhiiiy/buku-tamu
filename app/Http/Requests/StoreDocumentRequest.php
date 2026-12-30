@@ -21,7 +21,7 @@ class StoreDocumentRequest extends FormRequest
             'subject' => ['required', 'string', 'max:255'],
             'sender' => ['required', 'string', 'max:150'],
             'recipient' => ['required', 'string', 'max:150'],
-            'host_id' => ['nullable', Rule::exists('hosts', 'id')],
+            'host_id' => ['nullable', Rule::exists('hosts', 'id')->where(fn ($q) => \App\Models\Branch::currentId() === null ? $q : $q->where('branch_id', \App\Models\Branch::currentId()))],
             'courier' => ['nullable', 'string', 'max:150'],
             'notes' => ['nullable', 'string', 'max:500'],
             'logged_at' => ['required', 'date', 'before_or_equal:'.now()->addMinutes(5)->toDateTimeString()],

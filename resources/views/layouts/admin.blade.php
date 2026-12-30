@@ -25,7 +25,8 @@
             'assistant' => ['Tanya data', 'search', route('assistant')],
             'settings' => ['Pengaturan', 'settings', route('settings.show', 'profil')],
         ];
-        if (auth()->user()->isAdmin()) {
+        if (auth()->user()->isSuperAdmin()) {
+            $menu['branches'] = ['Cabang', 'grid', route('branches.index')];
             $menu['database'] = ['Lihat database', 'file', route('database.index')];
         }
     @endphp
@@ -89,7 +90,17 @@
                 @if (session('error'))
                     <div class="alert alert-err" role="alert">{{ session('error') }}</div>
                 @endif
-                @yield('content')
+                @if (auth()->user()?->isSuperAdmin())
+    <form method="get" style="display:flex;justify-content:flex-end;margin-bottom:12px">
+        <select name="pindah_cabang" onchange="this.form.submit()" aria-label="Pilih cabang" style="max-width:100%;min-height:44px;font-size:16px;padding:8px;border-radius:8px;background:#fff;color:#111;border:1px solid #999">
+            <option value="0">Semua cabang</option>
+            @foreach (\App\Models\Branch::orderBy('name')->get() as $branch)
+                <option value="{{ $branch->id }}" @selected(session('branch_id') == $branch->id)>{{ $branch->name }}</option>
+            @endforeach
+        </select>
+    </form>
+@endif
+@yield('content')
             </main>
         </div>
     </div>
@@ -106,6 +117,7 @@
     <div id="toast" class="toast" role="status"></div>
     @stack('modals')
     <script src="{{ asset('js/admin.js') }}?v={{ filemtime(public_path('js/admin.js')) }}" defer></script>
+
 </body>
 
 </html>

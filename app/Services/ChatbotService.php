@@ -162,7 +162,7 @@ TXT;
      */
     public function availability(int $days = 3): array
     {
-        return Cache::remember("chat.availability.{$days}.".app()->getLocale(), 60, function () use ($days) {
+        return Cache::remember("chat.availability.{$days}.".\App\Models\Branch::currentId().".".app()->getLocale(), 60, function () use ($days) {
             $out = [];
             $day = $this->bookings->minDate();
             $last = $day->copy()->addDays(21);

@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Document extends Model
 {
+    use BelongsToBranch;
+
     /** @use HasFactory<DocumentFactory> */
     use HasFactory;
 

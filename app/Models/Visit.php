@@ -10,6 +10,8 @@ use Illuminate\Support\Carbon;
 
 class Visit extends Model
 {
+    use BelongsToBranch;
+
     public const STATUSES = [
         'menunggu' => 'Menunggu',
         'berkunjung' => 'Berkunjung',

@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Booking extends Model
 {
+    use BelongsToBranch;
+
     public const STATUSES = [
         'menunggu' => 'Menunggu',
         'terkonfirmasi' => 'Terkonfirmasi',
